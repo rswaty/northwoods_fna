@@ -1,0 +1,115 @@
+---
+title: "Northwoods Work: An Update for Tracy"
+author: "Randy Swaty"
+institute: "The Nature Conservancy"
+date: "December 3, 2026"
+
+format:
+  revealjs:
+    theme: simple
+    css: northwoods.css
+    center: false
+    slide-number: false
+    width: 1600
+    height: 900
+    margin: 0.04
+---
+
+# Overview of Projects
+
+- **Northwoods Fire Context**
+
+- **Fire Action Assessment**
+
+  - Dashboard with initial results and methods
+  - Climate change literature review and Mural Board
+
+- **MIBU Support**
+
+  - Keweenaw and Houghton Counties forest canopy/ownership analysis
+  - Preserve mapping mentorship
+  - Fire behavior modeling by Conservation Data Lab mentor Willow Zapata
+  - Drafted initial map and report of Volunteer Fire Departments for Rich Bowman
+
+- **Academic Relationships** *(adjacent, not charged to Northwoods)*
+
+  - PhD committee member for Emily Mydlowski, MTU: Fire history on Isle Royale
+  - Subject Matter Expert for PhD candidate Garrett Knowlton
+
+- **Indigenous Rights Relations**
+
+  - Co-PI: Fire History and Forest Change Research at Gaa-Miskwaabikaang, Red Cliff Tribe and Dr. Evan Larson (UW-Platteville)
+  - Two Hearted (and Great Lakes Basin) knowledge and land management support
+
+## Northwoods Fire Context-Historical and Current
+
+::::: columns
+::: {.column width="50%"}
+**Questions: just how much fire was there prior to European Colonization, and how much is there now?**
+
+<br>
+
+- \~ 1,200,000 acres burned every year historically.
+  - Almost all fires were low severity.\
+  - Most fires occurred in Pine and Pine/Oak systems with substantial amounts also occurring in peatland systems
+- \~ 15,000 acres burned every year on average recently, with a high of \~34,000 acres in 2012 when the Duck Lake fire occurred (\~21k acres).
+
+<br>
+
+*Used LANDFIRE and Dr. Karen Short's Fire Occurrence Data*
+:::
+
+::: {.column width="50%"}
+<img src="mfri.jpg" style="max-height:800px;"/>
+:::
+:::::
+
+## Northwoods Fire Context-Current Wildfire Exposure Risk
+
+::::: columns
+::: {.column width="50%"}
+**Question: Where is Wildfire Exposure Risk the highest across the Northwoods?**
+
+<br>
+
+- No matter which dataset is used, these large areas are highlighted as having a high potential of wildfire spread:
+  - Northeast Minnesota
+  - North central Wisconsin
+  - Eastern Upper Peninsula of Michigan
+  - North central Lower Peninsula of Michigan
+- There are many smaller areas with high WFE.
+- This map represents Wildfire Exposure Risk, a metric developed by Dr. Jennifer Beverly, implemented here by fire behavior analyst Robert Zeil, Northern MI University and Conservation Data Lab alumni Silas Pickhardt.
+
+<br>
+
+*Based on LANDFIRE's 2024 Existing Vegetation Type dataset. Dillon's Wildfire Hazard Potential and Burn Probability datasets similar.*
+:::
+
+::: {.column width="50%"}
+<img src="wfe.jpg" style="max-height:800px;"/>
+:::
+:::::
+
+# Now What? Developing a Fire Action Assessment
+
+## Goals
+
+::::: columns
+::: {.column width="60%"}
+**Make something that helps move the needle**
+
+- Set the stage for collaborative prioritization relative to wildfire risk 
+- Consider a variety of actions across all lands (e.g., not just MI DNR) 
+- Find the "Goldilocks" level of action, i.e., we cannot be everywhere all of the time, and do not want to "under-act". 
+- Set audience "from actor to analyst", meaning outputs are accessible, all inputs available and the process repeatable/tweak-able.
+
+<br><br>
+
+**This image by Randy Swaty is from the Duck Lake Fire illustrating the heterogeneity of fire effects. ~21k acres, 136 structures lost. Containment costs over $3 million.**
+
+:::
+
+::: {.column width="40%"}
+<img src="fire_lake_mosaic.jpg" style="max-height:700px;"/>
+:::
+:::::
