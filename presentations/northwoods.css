@@ -130,3 +130,15 @@
   color: #555;
 }
 
+/* Approach flow diagram */
+.reveal .approach-flow {
+  display: block;
+  width: 100%;
+  max-height: 280px;
+  margin-top: 1.2em;
+}
+
+.reveal .approach-flow text {
+  font-family: inherit;
+}
+
