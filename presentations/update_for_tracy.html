@@ -6,8 +6,8 @@
 <script src="update_for_tracy_files/libs/quarto-html/tippy.umd.min.js"></script>
 <link href="update_for_tracy_files/libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="update_for_tracy_files/libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="update_for_tracy_files/libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.7.32">
+<link href="update_for_tracy_files/libs/quarto-html/quarto-syntax-highlighting-2f5df379a58b258e96c21c0638c20c03.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.6.42">
 
   <meta name="author" content="Randy Swaty">
   <meta name="dcterms.date" content="2026-12-03">
@@ -30,7 +30,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="update_for_tracy_files/libs/revealjs/dist/theme/quarto-2c1b5f745a11cfad616ebade4a4a7d24.css">
+  <link rel="stylesheet" href="update_for_tracy_files/libs/revealjs/dist/theme/quarto-8f3eebe07241f08526c91a7e9cbef8fd.css">
   <link rel="stylesheet" href="northwoods.css">
   <link href="update_for_tracy_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="update_for_tracy_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
@@ -280,8 +280,9 @@ Randy Swaty
 <li>Each hex gets one action class: protect plantations from fire, assess wetlands locally, treat fire risk near communities, ecosystem health, or defer and monitor.</li>
 <li>Goldilocks ranks the hexes that received an action other than defer or wetland-assess. The default sort is people-first, and the map can show the top 5, 10, or 15 percent.</li>
 <li>Inputs are wildfire exposure (WFE), Wildfire Risk to Communities building density as the people layer, and LANDFIRE existing vegetation type for plantations, peat, and fire-adapted pine and oak.</li>
-<li>Assignment is a first-match cascade, written in a table and in code. Plantations, then peat, then exposure combined with building density, then high exposure and pine or oak. Change a row in the table and the hexes can be re-scored</li>
+<li>Assignment is a first-match cascade, written in a table and in code. Plantations, then peat, then exposure combined with building density, then high exposure and pine or oak. Change a row in the table and the hexes can be re-scored.</li>
 </ul>
+<p>See app at <a href="https://rswaty.github.io/northwoods_fna/">https://rswaty.github.io/northwoods_fna/</a></p>
 <svg class="approach-flow" viewbox="0 0 1480 230" width="100%" role="img" aria-label="Flow from inputs through rules and action class to a Goldilocks short list">
   <defs>
     <marker id="arr" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="8" markerheight="8" orient="auto-start-reverse">
@@ -299,10 +300,12 @@ Randy Swaty
 
   <!-- 2 Rules -->
   <rect x="320" y="42" width="250" height="140" rx="0" fill="#f4f7f5" stroke="#2f5d50" stroke-width="2.5"></rect>
-  <text x="445" y="78" text-anchor="middle" fill="#2f5d50" font-size="24" font-weight="600">First-match rules</text>
-  <text x="445" y="112" text-anchor="middle" fill="#26332e" font-size="19">PLANTATION → PEAT</text>
-  <text x="445" y="140" text-anchor="middle" fill="#26332e" font-size="19">→ PEOPLE × EXPOSURE</text>
-  <text x="445" y="168" text-anchor="middle" fill="#26332e" font-size="19">→ PINE / OAK → DEFER</text>
+  <text x="445" y="66" text-anchor="middle" fill="#2f5d50" font-size="22" font-weight="600">First-match rules</text>
+  <text x="445" y="86" text-anchor="middle" fill="#6b756f" font-size="14">first yes wins; stop</text>
+  <text x="340" y="110" text-anchor="start" fill="#26332e" font-size="16">1  PLANTATION</text>
+  <text x="340" y="130" text-anchor="start" fill="#26332e" font-size="16">2  PEAT / WETLAND</text>
+  <text x="340" y="150" text-anchor="start" fill="#26332e" font-size="16">3  PEOPLE × EXPOSURE</text>
+  <text x="340" y="170" text-anchor="start" fill="#26332e" font-size="16">4  PINE / OAK · ELSE DEFER</text>
 
   <line x1="570" y1="112" x2="630" y2="112" stroke="#2f5d50" stroke-width="2.5" marker-end="url(#arr)"></line>
 
@@ -329,6 +332,86 @@ Randy Swaty
   <text x="1364" y="128" text-anchor="middle" fill="#ffffff" font-size="20">Top 5 / 10 / 15%</text>
   <text x="1364" y="158" text-anchor="middle" fill="#d7e4de" font-size="17">short list</text>
 </svg>
+</section></section>
+<section>
+<section id="mibu-support" class="title-slide slide level1 center">
+<h1>MIBU support</h1>
+
+</section>
+<section id="quick-snapshots" class="slide level2">
+<h2>Quick snapshots</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><strong>Serving as a rapid response science go-to</strong></p>
+<ul>
+<li>Preserve mapping mentorship, working with interns Clara and Isabel to map Echo Lake, more importantly helping refine thoughts for other preserves.</li>
+<li>Fire behavior modeling by Conservation Data Lab mentor Willow Zapata. Exploring what might happen under extreme fire conditions with and without treatment.</li>
+<li>Drafted initial map and report of Volunteer Fire Departments for Rich Bowman. Sent 2 pager summary for his idea of using VFDs to get prescribed fire work done.</li>
+<li>Keweenaw and Houghton Counties forest canopy/ownership analysis</li>
+</ul>
+<p><strong>Quick map of Volunteer Fire Departments by county for the Northwoods focused on non-city (less than 50k people) areas. Data from U.S. Fire Administration, National Fire Department Registry. </strong></p>
+</div><div class="column" style="width:50%;">
+<p><img src="vfds.png" style="max-height:800px;"></p>
+</div></div>
+</section>
+<section id="keweenaw-tree-cover" class="slide level2">
+<h2>Keweenaw Tree Cover</h2>
+<p><br> <br></p>
+<ul>
+<li>In service to Julia Petersen (and others) who are curious about forest harvest/change by an industrial landowner before selling.</li>
+<li>Used MI DNR Forest Commercial Forest Program, LANDFIRE, USFS Total Canopy Cover and Hansen’s forest loss data</li>
+<li>Too many maps, too much data to review via static maps. Made an interactive Shiny App.</li>
+<li>There is change, but it looks to be transition specific.</li>
+<li>Kim Hall is using this data to assess changes in connectivity as a proof of concept for the Sustainable Forestry Initiative.</li>
+</ul>
+<p>App at <a href="https://randy-swaty.shinyapps.io/kee_tree_cover/">https://randy-swaty.shinyapps.io/kee_tree_cover/</a></p>
+</section></section>
+<section>
+<section id="academic-relationships-adjacent-not-charged-to-northwoods" class="title-slide slide level1 center">
+<h1>Academic Relationships (adjacent, not charged to Northwoods)</h1>
+
+</section>
+<section id="mostly-an-fyi" class="slide level2">
+<h2>Mostly an FYI</h2>
+<p><br> <br></p>
+<ul>
+<li>Serving on Emily Mydlowski’s PhD committee at Michigan Tech. She is exploring moose-fire-insect interactions on Isle Royale. I am interested because of her remote sensing and systems-level work.</li>
+<li>Currently an informal subject matter expert for Garrett Johnson’s PhD work where he is exploring red pine fire histories and using Landis II to model disturbance and climate trajectories for northern Wisconsin and the western Upper Peninsula.<br>
+</li>
+<li>Additionally, I have relationships at:
+<ul>
+<li>Northern Michigan University</li>
+<li>Michigan Tech</li>
+<li>University of Michigan</li>
+<li>University of Minnesota</li>
+</ul></li>
+</ul>
+</section></section>
+<section>
+<section id="indigenous-rights-relations" class="title-slide slide level1 center">
+<h1>Indigenous Rights Relations</h1>
+
+</section>
+<section id="growing-knowledge-and-relationships" class="slide level2">
+<h2>Growing knowledge and relationships</h2>
+<ul>
+<li>Co-PI: Fire History and Forest Change Research at Gaa-Miskwaabikaang, Red Cliff Tribe and Dr.&nbsp;Evan Larson (UW-Platteville)
+<ul>
+<li>It will be well into 2027 before we know if project is funded, though we hope to make progress regardless.</li>
+<li>Collaborative modeling of future management scenarios</li>
+</ul></li>
+<li>Sault Tribe
+<ul>
+<li>Two-Hearted (and Great Lakes Basin) knowledge and land management support</li>
+<li>Interested in folding Indigenous Knowlege into LANDFIRE historical models where appropriate and useful to the tribe</li>
+</ul></li>
+<li>With Bob Bale
+<ul>
+<li>On retainer to make maps, help quantify things</li>
+<li>Will be part of training cadre with White Earth Tribe fire exchange in February</li>
+</ul>
+<img src="wetland.jpg" style="max-height:400px;"></li>
+</ul>
 
 </section></section>
     </div>
@@ -547,172 +630,190 @@ Randy Swaty
       });
     </script>
     <script id="quarto-html-after-body" type="application/javascript">
-      window.document.addEventListener("DOMContentLoaded", function (event) {
-        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
-        tabsets.forEach(function(tabset) {
-          const tabby = new Tabby('#' + tabset.id);
-        });
-        const isCodeAnnotation = (el) => {
-          for (const clz of el.classList) {
-            if (clz.startsWith('code-annotation-')) {                     
-              return true;
-            }
-          }
-          return false;
+    window.document.addEventListener("DOMContentLoaded", function (event) {
+      const toggleBodyColorMode = (bsSheetEl) => {
+        const mode = bsSheetEl.getAttribute("data-mode");
+        const bodyEl = window.document.querySelector("body");
+        if (mode === "dark") {
+          bodyEl.classList.add("quarto-dark");
+          bodyEl.classList.remove("quarto-light");
+        } else {
+          bodyEl.classList.add("quarto-light");
+          bodyEl.classList.remove("quarto-dark");
         }
-        const onCopySuccess = function(e) {
-          // button target
-          const button = e.trigger;
-          // don't keep focus
-          button.blur();
-          // flash "checked"
-          button.classList.add('code-copy-button-checked');
-          var currentTitle = button.getAttribute("title");
-          button.setAttribute("title", "Copied!");
-          let tooltip;
-          if (window.bootstrap) {
-            button.setAttribute("data-bs-toggle", "tooltip");
-            button.setAttribute("data-bs-placement", "left");
-            button.setAttribute("data-bs-title", "Copied!");
-            tooltip = new bootstrap.Tooltip(button, 
-              { trigger: "manual", 
-                customClass: "code-copy-button-tooltip",
-                offset: [0, -8]});
-            tooltip.show();    
-          }
-          setTimeout(function() {
-            if (tooltip) {
-              tooltip.hide();
-              button.removeAttribute("data-bs-title");
-              button.removeAttribute("data-bs-toggle");
-              button.removeAttribute("data-bs-placement");
-            }
-            button.setAttribute("title", currentTitle);
-            button.classList.remove('code-copy-button-checked');
-          }, 1000);
-          // clear code selection
-          e.clearSelection();
+      }
+      const toggleBodyColorPrimary = () => {
+        const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+        if (bsSheetEl) {
+          toggleBodyColorMode(bsSheetEl);
         }
-        const getTextToCopy = function(trigger) {
-            const codeEl = trigger.previousElementSibling.cloneNode(true);
-            for (const childEl of codeEl.children) {
-              if (isCodeAnnotation(childEl)) {
-                childEl.remove();
-              }
-            }
-            return codeEl.innerText;
-        }
-        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
-          text: getTextToCopy
-        });
-        clipboard.on('success', onCopySuccess);
-        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
-          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
-            text: getTextToCopy,
-            container: window.document.getElementById('quarto-embedded-source-code-modal')
-          });
-          clipboardModal.on('success', onCopySuccess);
-        }
-          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
-          var mailtoRegex = new RegExp(/^mailto:/);
-            var filterRegex = new RegExp('/' + window.location.host + '/');
-          var isInternal = (href) => {
-              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
-          }
-          // Inspect non-navigation links and adorn them if external
-         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
-          for (var i=0; i<links.length; i++) {
-            const link = links[i];
-            if (!isInternal(link.href)) {
-              // undo the damage that might have been done by quarto-nav.js in the case of
-              // links that we want to consider external
-              if (link.dataset.originalHref !== undefined) {
-                link.href = link.dataset.originalHref;
-              }
-            }
-          }
-        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
-          const config = {
-            allowHTML: true,
-            maxWidth: 500,
-            delay: 100,
-            arrow: false,
-            appendTo: function(el) {
-                return el.closest('section.slide') || el.parentElement;
-            },
-            interactive: true,
-            interactiveBorder: 10,
-            theme: 'light-border',
-            placement: 'bottom-start',
-          };
-          if (contentFn) {
-            config.content = contentFn;
-          }
-          if (onTriggerFn) {
-            config.onTrigger = onTriggerFn;
-          }
-          if (onUntriggerFn) {
-            config.onUntrigger = onUntriggerFn;
-          }
-            config['offset'] = [0,0];
-            config['maxWidth'] = 700;
-          window.tippy(el, config); 
-        }
-        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
-        for (var i=0; i<noterefs.length; i++) {
-          const ref = noterefs[i];
-          tippyHover(ref, function() {
-            // use id or data attribute instead here
-            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
-            try { href = new URL(href).hash; } catch {}
-            const id = href.replace(/^#\/?/, "");
-            const note = window.document.getElementById(id);
-            if (note) {
-              return note.innerHTML;
-            } else {
-              return "";
-            }
-          });
-        }
-        const findCites = (el) => {
-          const parentEl = el.parentElement;
-          if (parentEl) {
-            const cites = parentEl.dataset.cites;
-            if (cites) {
-              return {
-                el,
-                cites: cites.split(' ')
-              };
-            } else {
-              return findCites(el.parentElement)
-            }
-          } else {
-            return undefined;
-          }
-        };
-        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
-        for (var i=0; i<bibliorefs.length; i++) {
-          const ref = bibliorefs[i];
-          const citeInfo = findCites(ref);
-          if (citeInfo) {
-            tippyHover(citeInfo.el, function() {
-              var popup = window.document.createElement('div');
-              citeInfo.cites.forEach(function(cite) {
-                var citeDiv = window.document.createElement('div');
-                citeDiv.classList.add('hanging-indent');
-                citeDiv.classList.add('csl-entry');
-                var biblioDiv = window.document.getElementById('ref-' + cite);
-                if (biblioDiv) {
-                  citeDiv.innerHTML = biblioDiv.innerHTML;
-                }
-                popup.appendChild(citeDiv);
-              });
-              return popup.innerHTML;
-            });
-          }
-        }
+      }
+      toggleBodyColorPrimary();  
+      const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+      tabsets.forEach(function(tabset) {
+        const tabby = new Tabby('#' + tabset.id);
       });
-      </script>
+      const isCodeAnnotation = (el) => {
+        for (const clz of el.classList) {
+          if (clz.startsWith('code-annotation-')) {                     
+            return true;
+          }
+        }
+        return false;
+      }
+      const onCopySuccess = function(e) {
+        // button target
+        const button = e.trigger;
+        // don't keep focus
+        button.blur();
+        // flash "checked"
+        button.classList.add('code-copy-button-checked');
+        var currentTitle = button.getAttribute("title");
+        button.setAttribute("title", "Copied!");
+        let tooltip;
+        if (window.bootstrap) {
+          button.setAttribute("data-bs-toggle", "tooltip");
+          button.setAttribute("data-bs-placement", "left");
+          button.setAttribute("data-bs-title", "Copied!");
+          tooltip = new bootstrap.Tooltip(button, 
+            { trigger: "manual", 
+              customClass: "code-copy-button-tooltip",
+              offset: [0, -8]});
+          tooltip.show();    
+        }
+        setTimeout(function() {
+          if (tooltip) {
+            tooltip.hide();
+            button.removeAttribute("data-bs-title");
+            button.removeAttribute("data-bs-toggle");
+            button.removeAttribute("data-bs-placement");
+          }
+          button.setAttribute("title", currentTitle);
+          button.classList.remove('code-copy-button-checked');
+        }, 1000);
+        // clear code selection
+        e.clearSelection();
+      }
+      const getTextToCopy = function(trigger) {
+          const codeEl = trigger.previousElementSibling.cloneNode(true);
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+      }
+      const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+        text: getTextToCopy
+      });
+      clipboard.on('success', onCopySuccess);
+      if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+        const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+          text: getTextToCopy,
+          container: window.document.getElementById('quarto-embedded-source-code-modal')
+        });
+        clipboardModal.on('success', onCopySuccess);
+      }
+        var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+        var mailtoRegex = new RegExp(/^mailto:/);
+          var filterRegex = new RegExp('/' + window.location.host + '/');
+        var isInternal = (href) => {
+            return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+        }
+        // Inspect non-navigation links and adorn them if external
+     	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+        for (var i=0; i<links.length; i++) {
+          const link = links[i];
+          if (!isInternal(link.href)) {
+            // undo the damage that might have been done by quarto-nav.js in the case of
+            // links that we want to consider external
+            if (link.dataset.originalHref !== undefined) {
+              link.href = link.dataset.originalHref;
+            }
+          }
+        }
+      function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+        const config = {
+          allowHTML: true,
+          maxWidth: 500,
+          delay: 100,
+          arrow: false,
+          appendTo: function(el) {
+              return el.closest('section.slide') || el.parentElement;
+          },
+          interactive: true,
+          interactiveBorder: 10,
+          theme: 'light-border',
+          placement: 'bottom-start',
+        };
+        if (contentFn) {
+          config.content = contentFn;
+        }
+        if (onTriggerFn) {
+          config.onTrigger = onTriggerFn;
+        }
+        if (onUntriggerFn) {
+          config.onUntrigger = onUntriggerFn;
+        }
+          config['offset'] = [0,0];
+          config['maxWidth'] = 700;
+        window.tippy(el, config); 
+      }
+      const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+      for (var i=0; i<noterefs.length; i++) {
+        const ref = noterefs[i];
+        tippyHover(ref, function() {
+          // use id or data attribute instead here
+          let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+          try { href = new URL(href).hash; } catch {}
+          const id = href.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note) {
+            return note.innerHTML;
+          } else {
+            return "";
+          }
+        });
+      }
+      const findCites = (el) => {
+        const parentEl = el.parentElement;
+        if (parentEl) {
+          const cites = parentEl.dataset.cites;
+          if (cites) {
+            return {
+              el,
+              cites: cites.split(' ')
+            };
+          } else {
+            return findCites(el.parentElement)
+          }
+        } else {
+          return undefined;
+        }
+      };
+      var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+      for (var i=0; i<bibliorefs.length; i++) {
+        const ref = bibliorefs[i];
+        const citeInfo = findCites(ref);
+        if (citeInfo) {
+          tippyHover(citeInfo.el, function() {
+            var popup = window.document.createElement('div');
+            citeInfo.cites.forEach(function(cite) {
+              var citeDiv = window.document.createElement('div');
+              citeDiv.classList.add('hanging-indent');
+              citeDiv.classList.add('csl-entry');
+              var biblioDiv = window.document.getElementById('ref-' + cite);
+              if (biblioDiv) {
+                citeDiv.innerHTML = biblioDiv.innerHTML;
+              }
+              popup.appendChild(citeDiv);
+            });
+            return popup.innerHTML;
+          });
+        }
+      }
+    });
+    </script>
     
 
 </body></html>

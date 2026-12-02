@@ -153,7 +153,9 @@ format:
 - Each hex gets one action class: protect plantations from fire, assess wetlands locally, treat fire risk near communities, ecosystem health, or defer and monitor.
 - Goldilocks ranks the hexes that received an action other than defer or wetland-assess. The default sort is people-first, and the map can show the top 5, 10, or 15 percent.
 - Inputs are wildfire exposure (WFE), Wildfire Risk to Communities building density as the people layer, and LANDFIRE existing vegetation type for plantations, peat, and fire-adapted pine and oak.
-- Assignment is a first-match cascade, written in a table and in code. Plantations, then peat, then exposure combined with building density, then high exposure and pine or oak. Change a row in the table and the hexes can be re-scored
+- Assignment is a first-match cascade, written in a table and in code. Plantations, then peat, then exposure combined with building density, then high exposure and pine or oak. Change a row in the table and the hexes can be re-scored.
+
+See app at [https://rswaty.github.io/northwoods_fna/](https://rswaty.github.io/northwoods_fna/)
 
 ```{=html}
 <svg class="approach-flow" viewBox="0 0 1480 230" width="100%" role="img" aria-label="Flow from inputs through rules and action class to a Goldilocks short list">
@@ -173,10 +175,12 @@ format:
 
   <!-- 2 Rules -->
   <rect x="320" y="42" width="250" height="140" rx="0" fill="#f4f7f5" stroke="#2f5d50" stroke-width="2.5"/>
-  <text x="445" y="78" text-anchor="middle" fill="#2f5d50" font-size="24" font-weight="600">First-match rules</text>
-  <text x="445" y="112" text-anchor="middle" fill="#26332e" font-size="19">PLANTATION → PEAT</text>
-  <text x="445" y="140" text-anchor="middle" fill="#26332e" font-size="19">→ PEOPLE × EXPOSURE</text>
-  <text x="445" y="168" text-anchor="middle" fill="#26332e" font-size="19">→ PINE / OAK → DEFER</text>
+  <text x="445" y="66" text-anchor="middle" fill="#2f5d50" font-size="22" font-weight="600">First-match rules</text>
+  <text x="445" y="86" text-anchor="middle" fill="#6b756f" font-size="14">first yes wins; stop</text>
+  <text x="340" y="110" text-anchor="start" fill="#26332e" font-size="16">1  PLANTATION</text>
+  <text x="340" y="130" text-anchor="start" fill="#26332e" font-size="16">2  PEAT / WETLAND</text>
+  <text x="340" y="150" text-anchor="start" fill="#26332e" font-size="16">3  PEOPLE × EXPOSURE</text>
+  <text x="340" y="170" text-anchor="start" fill="#26332e" font-size="16">4  PINE / OAK · ELSE DEFER</text>
 
   <line x1="570" y1="112" x2="630" y2="112" stroke="#2f5d50" stroke-width="2.5" marker-end="url(#arr)"/>
 
@@ -204,6 +208,77 @@ format:
   <text x="1364" y="158" text-anchor="middle" fill="#d7e4de" font-size="17">short list</text>
 </svg>
 ```
+
+# MIBU support
+
+## Quick snapshots
+
+::::: columns
+::: {.column width="50%"}
+**Serving as a rapid response science go-to**
+
+
+- Preserve mapping mentorship, working with interns Clara and Isabel to map Echo Lake, more importantly helping refine thoughts for other preserves.
+- Fire behavior modeling by Conservation Data Lab mentor Willow Zapata.  Exploring what might happen under extreme fire conditions with and without treatment. 
+- Drafted initial map and report of Volunteer Fire Departments for Rich Bowman.  Sent 2 pager summary for his idea of using VFDs to get prescribed fire work done. 
+- Keweenaw and Houghton Counties forest canopy/ownership analysis
+
+**Quick map of Volunteer Fire Departments by county for the Northwoods focused on non-city (less than 50k people) areas. Data from U.S. Fire Administration, National Fire Department Registry. **
+
+:::
+
+::: {.column width="50%"}
+<img src="vfds.png" style="max-height:800px;"/>
+:::
+:::::
+
+## Keweenaw Tree Cover
+
+<br>
+<br>
+
+- In service to Julia Petersen (and others) who are curious about forest harvest/change by an industrial landowner before selling.
+- Used MI DNR Forest Commercial Forest Program, LANDFIRE, USFS Total Canopy Cover and Hansen's forest loss data
+- Too many maps, too much data to review via static maps.  Made an interactive Shiny App. 
+- There is change, but it looks to be transition specific.
+- Kim Hall is using this data to assess changes in connectivity as a proof of concept for the Sustainable Forestry Initiative. 
+
+App at [https://randy-swaty.shinyapps.io/kee_tree_cover/](https://randy-swaty.shinyapps.io/kee_tree_cover/)
+
+# Academic Relationships (adjacent, not charged to Northwoods)
+
+## Mostly an FYI
+
+<br>
+<br>
+
+- Serving on Emily Mydlowski's PhD committee at Michigan Tech.  She is exploring moose-fire-insect interactions on Isle Royale.  I am interested because of her remote sensing and systems-level work.
+- Currently an informal subject matter expert for Garrett Johnson's PhD work where he is exploring red pine fire histories and using Landis II to model disturbance and climate trajectories for northern Wisconsin and the western Upper Peninsula.  
+- Additionally, I have relationships at:
+  - Northern Michigan University
+  - Michigan Tech
+  - University of Michigan
+  - University of Minnesota
+
+# Indigenous Rights Relations
+
+## Growing knowledge and relationships
+
+- Co-PI: Fire History and Forest Change Research at Gaa-Miskwaabikaang, Red Cliff Tribe and Dr. Evan Larson (UW-Platteville)
+  - It will be well into 2027 before we know if project is funded, though we hope to make progress regardless.
+  - Collaborative modeling of future management scenarios
+- Sault Tribe
+  - Two-Hearted (and Great Lakes Basin) knowledge and land management support
+  - Interested in folding Indigenous Knowlege into LANDFIRE historical models where appropriate and useful to the tribe
+- With Bob Bale
+  - On retainer to make maps, help quantify things
+  - Will be part of training cadre with White Earth Tribe fire exchange in February
+
+  
+  <img src="wetland.jpg" style="max-height:400px;"/>
+
+
+
 
 
 
