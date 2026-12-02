@@ -1,0 +1,144 @@
+
+
+/* Full-width, flat RevealJS theme */
+
+.reveal .slides {
+  text-align: left;
+}
+
+.reveal .slides section {
+  padding: 20px 35px;
+  box-sizing: border-box;
+}
+
+.reveal {
+  font-size: 26px;
+  color: #26332e;
+}
+
+/* Headings */
+
+.reveal h1,
+.reveal h2,
+.reveal h3 {
+  color: #2f5d50;
+  text-transform: none;
+  text-shadow: none;
+  font-weight: 600;
+}
+
+.reveal h1 {
+  font-size: 1.8em;
+  border-bottom: 5px solid #2f5d50;
+  padding-bottom: 0.2em;
+  margin-bottom: 0.5em;
+}
+
+.reveal h2 {
+  font-size: 1.3em;
+  border-bottom: 4px solid #2f5d50;
+  padding-bottom: 0.15em;
+  margin-bottom: 1em;
+}
+
+/* Lists */
+
+.reveal ul {
+  display: block;
+  margin-left: 1.2em;
+  width: auto;
+}
+
+.reveal li {
+  margin-bottom: 0.15em;
+}
+
+.reveal li li {
+  font-size: 0.9em;
+  margin-bottom: 0.06em;
+}
+
+.reveal strong {
+  color: #2f5d50;
+}
+
+.reveal ul li::marker {
+  color: #2f5d50;
+}
+
+/* Flat links */
+
+.reveal a {
+  color: #2f5d50;
+}
+
+/* Extra space above two-column layouts */
+.reveal .columns {
+  margin-top: 0;
+  padding-top: 1.8em;
+}
+
+/* Title slide */
+
+#title-slide {
+  text-align: left;
+}
+
+#title-slide .title {
+  color: #2f5d50;
+  font-size: 2.2em;
+  border-bottom: 6px solid #2f5d50;
+  padding-bottom: 0.25em;
+}
+
+/* Two columns: author/institute left, date right */
+#title-slide.present {
+  display: grid !important;
+  grid-template-columns: 1fr auto;
+  align-content: center;
+  column-gap: 2em;
+}
+
+#title-slide .title,
+#title-slide .subtitle {
+  grid-column: 1 / -1;
+}
+
+#title-slide .quarto-title-authors {
+  grid-column: 1;
+  justify-content: flex-start;
+  margin: 0;
+}
+
+#title-slide .quarto-title-author {
+  padding-left: 0;
+  text-align: left;
+}
+
+#title-slide .date {
+  grid-column: 2;
+  align-self: start;
+  text-align: right;
+  margin: 0;
+}
+
+#title-slide .author,
+#title-slide .institute,
+#title-slide .date,
+#title-slide .quarto-title-author-name,
+#title-slide .quarto-title-affiliation {
+  color: #555;
+}
+
+/* Approach flow diagram */
+.reveal .approach-flow {
+  display: block;
+  width: 100%;
+  max-height: 280px;
+  margin-top: 1.2em;
+}
+
+.reveal .approach-flow text {
+  font-family: inherit;
+}
+
