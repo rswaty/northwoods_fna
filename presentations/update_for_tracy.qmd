@@ -217,7 +217,7 @@ See app at [https://rswaty.github.io/northwoods_fna/](https://rswaty.github.io/n
 ::: {.column width="50%"}
 **Serving as a rapid response science go-to**
 
-
+- Chequamogon-Nicolet National Forest mapping for Mindy Kantola-where makes the most sense to plant trees?  See initial work at [ https://rswaty.github.io/che-nic/](https://rswaty.github.io/che-nic/). 
 - Preserve mapping mentorship, working with interns Clara and Isabel to map Echo Lake, more importantly helping refine thoughts for other preserves.
 - Fire behavior modeling by Conservation Data Lab mentor Willow Zapata.  Exploring what might happen under extreme fire conditions with and without treatment. 
 - Drafted initial map and report of Volunteer Fire Departments for Rich Bowman.  Sent 2 pager summary for his idea of using VFDs to get prescribed fire work done. 
@@ -278,6 +278,24 @@ App at [https://randy-swaty.shinyapps.io/kee_tree_cover/](https://randy-swaty.sh
   <img src="wetland.jpg" style="max-height:400px;"/>
 
 
+# Next steps
+
+## Soon-ish
+
+**Fire Action Assessment**
+
+- Fold in datasets recommended by Kimberly Ordonez vis a vis people
+- Develop method for people to "draw" in feedback and new factors (e.g., recent disturbances not yet in available data)
+- Prepare to showcase with Tracy and science partners
+- Draft methods for capturing Climate Distortion 
+
+**Partnerships**
+
+- Contribute to work with Sault tribe
+- Follow up with Evan Larson, RE: relationship and modeling with Red Cliff Tribe
+- Prepare for fire training with Bob Bale
+
+*Insert inspirational image here :)*
 
 
 
