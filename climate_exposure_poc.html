@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.32">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Randy Swaty">
+<meta name="dcterms.date" content="2026-12-04">
+
+<title>Climate change on the wildfire exposure map</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="climate_exposure_poc_files/libs/clipboard/clipboard.min.js"></script>
+<script src="climate_exposure_poc_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="climate_exposure_poc_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="climate_exposure_poc_files/libs/quarto-html/popper.min.js"></script>
+<script src="climate_exposure_poc_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="climate_exposure_poc_files/libs/quarto-html/anchor.min.js"></script>
+<link href="climate_exposure_poc_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="climate_exposure_poc_files/libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="climate_exposure_poc_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="climate_exposure_poc_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="climate_exposure_poc_files/libs/bootstrap/bootstrap-dff89117454c3c0255f68d989692b4f0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+
+</head>
+
+<body class="quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#three-clocks" id="toc-three-clocks" class="nav-link active" data-scroll-target="#three-clocks">Three clocks</a></li>
+  <li><a href="#recent-fuel-adding-disturbance" id="toc-recent-fuel-adding-disturbance" class="nav-link" data-scroll-target="#recent-fuel-adding-disturbance">Recent fuel-adding disturbance</a></li>
+  <li><a href="#the-fuel-add-multiplier" id="toc-the-fuel-add-multiplier" class="nav-link" data-scroll-target="#the-fuel-add-multiplier">The fuel-add multiplier</a></li>
+  <li><a href="#worked-examples" id="toc-worked-examples" class="nav-link" data-scroll-target="#worked-examples">Worked examples</a></li>
+  <li><a href="#how-a-hex-changes" id="toc-how-a-hex-changes" class="nav-link" data-scroll-target="#how-a-hex-changes">How a hex changes</a></li>
+  <li><a href="#inputs-tweaks-and-deliverables" id="toc-inputs-tweaks-and-deliverables" class="nav-link" data-scroll-target="#inputs-tweaks-and-deliverables">Inputs, tweaks, and deliverables</a></li>
+  <li><a href="#sources" id="toc-sources" class="nav-link" data-scroll-target="#sources">Sources</a></li>
+  </ul>
+</nav>
+</div>
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Climate change on the wildfire exposure map</h1>
+<p class="subtitle lead">A preliminary proof of concept for the Northwoods</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Randy Swaty </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 4, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>This is a preliminary look and a proof of concept. It uses some of the published science on Great Lakes fire weather, fire probability, disturbance, and litter. It is not an exhaustive review. The switches below are starting choices a partner can turn. They are not a forecast.</p>
+<p>Today’s wildfire exposure stays the base map. The score says where fire can transmit embers now. Each vegetation type gets an ember-transmission score, the neighborhood is blended, and the hex is the average. Climate is a companion view of where that exposure may strengthen over 5, 10, and 20 years. Treat, ecosystem, and defer stay tied to today’s exposure and buildings. Wetlands stay <strong>assess locally</strong>. A future class is a reason to look closer.</p>
+<section id="three-clocks" class="level2">
+<h2 class="anchored" data-anchor-id="three-clocks">Three clocks</h2>
+<p><strong>Today’s fuels.</strong> These are the vegetation types on the hex, read before that blend. They come from LANDFIRE existing vegetation type, grouped into pine and oak, peat and conifer, and mesic northern hardwoods. Those groups carry fire differently, and that is the location under the exposure map. A hardwood-majority hex can still score high when enough pine, oak, or a hot neighborhood is in the mix.</p>
+<p><strong>Fuel that may be added.</strong> Dead wood already on the ground comes from state forest-health surveys where they cover the year, and from LANDFIRE disturbance where they do not. The exposure score follows vegetation type, so this layer carries recent blowdown and insect mortality in the canopy. In the Laurentian Mixed Forest the recent rise in that disturbance is insects and disease. Wind shows no trend (Edgar and Westfall 2022). Insects and disease count as likely fuel on known canopy hosts such as balsam fir, spruce, ash, and oak. Balsam fir in the understory and midstory of another canopy is not mapped. The current spruce budworm outbreak on balsam fir and spruce is the working example: trees die over several years of defoliation, and the heaviest fuel comes a few years after they die. Drought stacks on that stress and kills more of the weakened trees. In a north-central Minnesota simulation, climate amplified tree death, while insects, wind, and harvest still dominated the acres (Lucash et al.&nbsp;2018).</p>
+<p>The future view does project an increase in those fuel additions. The recent rate on each host is the floor. The higher weather envelope raises the chance that stressed hosts die and add fuel. Location stays on the hosts already in the hex, not on a climate-model pixel. That rise can lift the fuel factor at 5, 10, and 20 years, because an outbreak and the dead-fuel window both fit inside a decade. Wind stays a patchy chance with no upward trend. The increase does not change the action. Evidence that heat and drought will make pests and pathogens more damaging is limited, and the agreement on the direction is high.</p>
+</section>
+<section id="recent-fuel-adding-disturbance" class="level2">
+<h2 class="anchored" data-anchor-id="recent-fuel-adding-disturbance">Recent fuel-adding disturbance</h2>
+<p>The 10- to 15-year trend comes first from state forest-health surveys. Where a survey covers the year, that record is the one used. It names the insect and separates a light defoliation year from a mortality year, and it is the better account of what hit and how hard (Minnesota, Wisconsin, and Michigan DNR, 2022–2025). In this region those surveys are mostly eastern larch beetle in tamarack, spruce budworm in balsam fir and spruce, emerald ash borer in ash, and defoliators such as spongy moth whose dead wood shows up a year or more later. LANDFIRE Annual Disturbance, stacked as Historical Disturbance, fills the years and places the surveys do not cover. It carries a type, a severity, and a year, and it does not name the pest. Where the two overlap and disagree, the state record is kept.</p>
+<p>Insects, disease, and insects/disease count as fuel added. Windthrow counts as fuel added, with no expectation of an upward trend. Fire and mechanical remove count as fuel removed. Summarize to the hex as area in that year, and as area hit at least once over the window. Adding the yearly maps together counts the same stand many times. Inventory plots through 2015 already showed the rise was insects and disease, not wind (Edgar and Westfall 2022). Severity in LANDFIRE is low, moderate, or high effect on cover, not tons of dead wood. The state survey is what distinguishes a light year from a mortality year when both exist.</p>
+<p>Fuel Disturbance, the layer already on the assessment map, keeps the latest disturbance and bins time as one year, two to five years, or six to ten. It answers what fuel change LANDFIRE has on the hex now. Where a state survey covers those years, the state call on agent, severity, and area replaces that class (LANDFIRE 2024).</p>
+<p>Balsam fir in the understory and midstory is not mapped. Existing vegetation type records the canopy, so a pine, aspen, or hardwood hex can carry balsam fir underneath. Budworm mortality in that layer is the ladder fuel that changes fire behavior in that place, which is the stand in the Ontario burns. This proof of concept follows the mapped canopy and the mapped disturbance, and it misses those places.</p>
+</section>
+<section id="the-fuel-add-multiplier" class="level2">
+<h2 class="anchored" data-anchor-id="the-fuel-add-multiplier">The fuel-add multiplier</h2>
+<p>The trend and the bump are two numbers. State surveys give the rate at which host acres enter a dead-fuel window, and LANDFIRE Annual Disturbance supplies that rate only where the surveys do not cover. Fuel Disturbance says which of those acres are still inside the last 10 years. Those are the acres that could change the exposure score. The multiplier that would change it is not in hand. Filling it is expert input. Until a reviewer accepts a cell, those acres are mapped and the score stays as it is.</p>
+<p>What the records already settle is the shape of the table, not the values. Rows are the host: balsam fir and spruce, ash, oak, and windthrow. Tamarack and other peat hosts stay on the wetland trend and stay off this table. Columns are the years since death (about 0–1, 2–4, 5–8, and 9–10) and the season (spring, and summer). After about 10 years the cell is 1, which is when LANDFIRE stops adjusting fuels for that disturbance. A light defoliation year on the state map is its own row, and spongy moth stays there until oak mortality shows up.</p>
+<p>The timing in those columns comes from published fires, not from a guessed percent. In budworm-killed balsam fir in Ontario, experimental spring fires crowned and threw spot fires while the dead crowns were still in the air, and summer fires spread only after several years of crown breakage had put wood on the ground. Fire potential peaked about 5 to 8 years after mortality (Stocks 1987). Across Ontario from 1941 to 1996, large fires came disproportionately often 3 to 9 years after a budworm outbreak, later and for longer in the drier west than in the east (Fleming, Candau, and McAlpine 2002). That paper dates the window. The share of budworm-killed forest that later burned was a few percent, so the result is not a rate to put on a hex. On the same Ontario stands, balsam fir surface fuel rose by about 145 percent and crown breakage nearly tripled in the four years after a five-year defoliation (Watt, Stocks, Fleming, and Smith 2020). That figure describes the fuel. The exposure score is already an ember rating of the live vegetation, so the fuel-mass change is the stand description handed to the reviewer.</p>
+<p>Each open cell is filled from three published comparisons of the dead stand with the live stand of the same host, at one spring fire-weather day and one summer day. The number kept is the change in spotting or ember potential. Spread rate is written beside it.</p>
+<ul>
+<li><strong>The same ember rubric.</strong> Today’s score rates each vegetation type for ember transmission. The reviewer answers those same questions for the dead stand, using the Stocks burns and the Watt fuel loads as the stand, and divides the new score by the current score. This is the comparison that matches the map. It needs the person who stands behind the current scores.</li>
+<li><strong>The Canadian fuel types built for dead balsam fir.</strong> The Fire Behavior Prediction System has leafless and green types for dead balsam fir mixedwood (M-3 and M-4) because those experimental fires did not behave like living mixedwood (Forestry Canada Fire Danger Group 1992). Run M-3 against living mixedwood on the spring day, and M-4 on the summer day. This row exists for balsam fir and spruce. It does not exist for ash, oak, or windthrow.</li>
+<li><strong>LANDFIRE’s own fuel-model step.</strong> The published rulesets already send vegetation type, disturbance, severity, and years since disturbance to a new surface fuel model. Compare spotting distance for the two models at the same moisture and wind. This is the comparison that covers ash, oak, and windthrow. The reviewer drops any ruleset call that is wrong for this region.</li>
+</ul>
+<p>A cell is filled only when two of the comparisons available for that host agree on direction and on a rough size. Otherwise it stays blank. The accepted value is applied to the disturbed acres, the hex is averaged again, and the score stays on the 0–100 scale. The same accepted table is used at 5, 10, and 20 years. What changes is the share of host acres expected to be inside the window in that year. The recent annual rate on each host is the floor. The higher weather envelope can raise the rate of new mortality. Acres leave the window about 10 years after they die. The assessment already multiplies the Goldilocks urgency score when fuel has been added. That factor stays on the urgency score.</p>
+<p><strong>When those fuels can burn.</strong> Most modern starts are in spring, in last year’s litter after snowmelt, when a few dry days are often enough. Fall is a new fuel layer. Sugar maple, basswood, and yellow birch lie flat, pack into a mat, and stay against damp soil. Yellow birch holds water and burns poorly; sugar maple and basswood are intermediate; oak curls, dries faster, and carries more readily (Dickinson et al.&nbsp;2016; Kreye, Kane, and Varner 2023). A loose dry leaf can burn within hours. A fresh hardwood mat usually needs on the order of two weeks without a wetting rain after the leaves are down, and many closed stands still only creep or go out. That dry stretch has to fit between leaf-off and the next soaking rain or snow, so it is not an every-fall event. The fall fire season is the shorter of the two.</p>
+<p>A dry August and September breaks that rule. New leaves then fall onto duff that is already dry, and the fire that matters is in the organic layer. October 2026 in the Upper Peninsula, including the Ridge Fire in Marquette County, was that case. Fire-scar records across the peninsula also place climate-synchronized fire years mainly late in the growing season (Sutheimer et al.&nbsp;2023). Published fire-weather work for the Northeast and Great Lakes shows a modest rise in the index itself, an earlier season, and longer runs of dangerous days, with a fairly even pattern across the region (Kerr et al.&nbsp;2018).</p>
+<p>By the end of the century, fire probability in Upper Great Lakes pyromes is projected to rise from about 0.05–0.07 to about 0.11–0.14, nearly a 120% increase (Gao et al.&nbsp;2021). That figure sits beside the map. It is not drawn on the hexes.</p>
+</section>
+<section id="worked-examples" class="level2">
+<h2 class="anchored" data-anchor-id="worked-examples">Worked examples</h2>
+<p>Each hex is 10,000 acres. The acres, the live ember scores, and the multipliers are round stand-ins so the arithmetic can be checked. A reviewer can replace any multiplier. The official cells are still blank. High exposure, the bottom of the two highest classes, begins at 60. The score on the disturbed acres is the live score times the multiplier, capped at 100, and the hex is averaged again. The action stays the one assigned from today’s exposure and buildings.</p>
+<p>On the ground, the multipliers follow the Ontario burns. In budworm-killed balsam fir, spring fire crowned and threw spots while the dead crowns were still in the air, and summer fire usually failed until several years of breakage had put the wood on the ground. The heavy years were about 5 to 8 after death (Stocks 1987). After about 10 years the fine fuel has decomposed and the understory has filled in, and the multiplier returns to 1.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Dead balsam-spruce canopy</th>
+<th>Spring</th>
+<th>Summer</th>
+<th>On the ground</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0–1 year</td>
+<td>1.10</td>
+<td>1.00</td>
+<td>Dead crowns still attached. A spring fire can crown. After green-up, a summer fire usually sits down.</td>
+</tr>
+<tr class="even">
+<td>2–4 years</td>
+<td>1.15</td>
+<td>1.00</td>
+<td>Bark starts to peel and some tops break. Spring spotting picks up. Summer is still stalled by green understory.</td>
+</tr>
+<tr class="odd">
+<td>5–8 years</td>
+<td>1.25</td>
+<td>1.10</td>
+<td>Peak breakage. Spring fire crowns and can spot hundreds of meters on peeling bark and fine twigs. Summer fire can spread in the downed wood.</td>
+</tr>
+<tr class="even">
+<td>9–10 years</td>
+<td>1.10</td>
+<td>1.05</td>
+<td>Fine fuel is decomposing and the understory is closing.</td>
+</tr>
+<tr class="odd">
+<td>After 10 years</td>
+<td>1.00</td>
+<td>1.00</td>
+<td>Out of the window.</td>
+</tr>
+</tbody>
+</table>
+<p>Windthrow uses 1.15 in both seasons through year 10, because the crowns are on the ground from the day of the storm, with less of the standing-dead bark column. Oak or ash mortality uses 1.10 from years 2 to 10. A light defoliation year uses 1.00. The live scores used below are 70 for balsam-spruce canopy, 55 for oak, and 65 for the blown mixed stand.</p>
+<p>LANDFIRE enters in three places, and the state survey outranks it wherever the survey covers the year. Existing vegetation type names the canopy and supplies the live score. It does not see balsam fir under another canopy. Annual Disturbance, one year at a time, supplies the year, the type, and a low, moderate, or high effect on cover where the state plane did not map that year. Fuel Disturbance keeps only the latest event and bins time as one year, two to five, or six to ten. That bin says the acre is still inside today’s 10-year fuel adjustment. The age at 5, 10, or 20 years comes from the disturbance year, not from that bin. A pixel coded insects, high severity, two to five years is not “five” and is not “two.”</p>
+<p><strong>A budworm pulse on fir-spruce canopy.</strong> Today’s hex mean is 56. The state survey says spruce budworm killed 3,000 acres of balsam-spruce canopy, centered 3 years ago. LANDFIRE Fuel Disturbance may show insects at high or moderate severity in the two-to-five-year bin. The survey sets the agent, the mortality, and the year 3. Those acres are 30 percent of the hex. The added points are 0.30 × 70 × (multiplier − 1).</p>
+<p>Today, age 3. Spring multiplier 1.15, so the mean goes to 59. Summer stays 56. On a spring day a fire in the dead fir can crown and start to spot. After green-up it usually does not carry. The class stays below 60.</p>
+<p>At 5 years the trees are 8 years dead. Spring multiplier 1.25, and the mean goes to 61. That crosses 60, so the hex is Emerging. Summer multiplier 1.10, and the mean goes to 58, still short of 60. On the ground this is the heavy window: broken crowns, a deeper layer of dead wood, spring spots carried on bark and twigs, and a summer fire that can finally spread. A neighbor hex that is already 62 would go to about 67 in that same spring and be Intensifying. The action on either hex stays what today’s exposure and buildings already assigned.</p>
+<p>At 10 years the pulse is about 13 years dead. The multiplier is 1 and the mean is 56 again. The tops are down, the fine fuel is thinning, and young trees are filling the gaps. At 20 years the same 3,000 acres are long out of the window. They do not raise the score.</p>
+<p><strong>A steady budworm rate.</strong> Today’s mean is 54, and this canopy has been losing about 400 acres of fir and spruce a year. The state surveys, stacked, are that rate. In a year the plane did not fly, LANDFIRE Annual Disturbance is the filler: an insects class of moderate or high severity on fir-spruce vegetation is read as this same mortality, and a low-severity year stays at a multiplier of 1. Fuel Disturbance would show only the latest patch, so it is not the source of the 400-acre rate.</p>
+<p>Ages 1 through 10 are all present at once. With the multipliers above, a spring look adds about 4.9 points and a summer look adds about 1.4. At 5 years and at 10 years the spring mean is about 59 and the summer mean is about 55. Both stay below 60. On the ground, any one spring, roughly 1,600 acres are in the heavy 5-to-8-year condition and can crown and spot, while newer mortality still has its crowns in the air and older mortality is already softening.</p>
+<p>A higher weather envelope that raised new mortality to 600 acres a year from year 10 on is outside the window at the 10-year look, because those trees have just died. At 20 years the window is made of deaths from years 10 through 19. The spring mean goes to about 61 and the hex is Emerging. The summer mean goes to about 56 and stays put. The 400 and the 600 are for the arithmetic.</p>
+<p><strong>Light oak defoliation, then a smaller death.</strong> Today’s mean is 48. The state survey maps 2,000 acres of light spongy moth. LANDFIRE may call the same pixels insects, and it may call the severity moderate because cover dipped. The survey says light defoliation, so the multiplier is 1.00 and the mean stays 48. On the ground the canopy is thin for a season and the oaks are alive. The litter was already able to carry a spring fire.</p>
+<p>Two years later the survey records 800 acres of oak mortality. Multiplier 1.10. Those acres add about 0.4 points, so the mean is about 48 at 5 years (the oaks have been dead about 3 years) and about 48 at 10 years (about 8 years dead). Falling limbs add wood. The fire that matters is still a spring litter fire. At 20 years those 800 acres are out of the window and the mean is 48. The class never moves. Emerald ash borer is the same shape on a smaller share of the canopy: the state survey has to say the ash has died, the multiplier is 1.10 while the snags are in the 2-to-10-year window, and a few hundred acres do not carry a hex across 60.</p>
+<p><strong>Windthrow.</strong> Today’s mean is 50. Eight hundred acres blow down this year. LANDFIRE Annual Disturbance types that as windthrow, separate from insects, and Fuel Disturbance will carry it until the 10-year bin expires. There is no insect to name. Severity high is the case that takes 1.15. A low-severity wind pixel stays at 1. The 800 acres add about 0.8 points, so the mean is about 51 at 5 years and at 10 years, in spring and in summer. The jackstraw can burn in the first summer because the fuel is already on the ground. Spotting is weaker than in standing dead fir. At 20 years the multiplier is back to 1 and the mean is 50. The rate of new windthrow does not rise, so year 20 has no larger wind share waiting.</p>
+<p><strong>Fir under another canopy, and tamarack.</strong> A hardwood hex at 35, where the state survey maps budworm in understory and midstory balsam fir, stays at 35 at 5, 10, and 20 years. Existing vegetation type says hardwood, so LANDFIRE would read an insects pixel as the canopy host and would often call the severity low, because the canopy cover barely changed. The survey is what reveals the fir. Those acres are left off the balsam row. On the ground this is the stand that changes the fire: dead fir under the hardwoods is the ladder, and a spring surface fire can climb and spot. The score still follows the hardwood canopy.</p>
+<p>A peat hex with 4,000 acres of eastern larch beetle stays off this multiplier. The state survey names the beetle. LANDFIRE existing vegetation type is what marks the hex as peat, and an insects class there is tamarack rather than fir. The exposure class is unchanged at 5, 10, and 20 years. The action stays assess locally. A dry fall can still flag the hex as more often available, which is the wetland trend, most plausibly at 20 years.</p>
+</section>
+<section id="how-a-hex-changes" class="level2">
+<h2 class="anchored" data-anchor-id="how-a-hex-changes">How a hex changes</h2>
+<p>Each hex keeps its current score. A regional change in fire weather may raise it only partway. Insect or disease mortality on balsam fir, spruce, ash, or oak can lift the disturbed acres at any of the three years, once a reviewer has accepted a multiplier for that host, year, and season. Until then the score is unchanged. An optional later factor can also lift pine, oak, peat, and conifer. Mesic hardwoods stay quiet unless the fall rule is met: about two dry weeks after leaf-off, or a summer drought that has already dried the organic soil. Inside a hardwood hex, ridges, sandy ground, and mixed oak and pine qualify first. Classes use today’s numeric breaks. <strong>Emerging</strong> crosses into High or Very High. <strong>Intensifying</strong> is already there and rises further. <strong>Stable</strong> holds its class. A drop appears only in a wetter case.</p>
+<p>Wetland hexes keep the action <strong>assess locally</strong> and stay out of the Goldilocks ranking. On the climate layer they get their own trend, not Emerging or Intensifying. In a normal year they stay quiet. With the late-season lever on, a dry August and September marks them <strong>more often available in a dry fall</strong>: more years when fire can sit in the peat until snow. A wetter case can mark them less often available. Five and ten years rarely light this trend. At 20 years, peat and conifer can take the fuel-sensitivity switch. Existing vegetation type identifies the hex. The trend is the weather.</p>
+</section>
+<section id="inputs-tweaks-and-deliverables" class="level2">
+<h2 class="anchored" data-anchor-id="inputs-tweaks-and-deliverables">Inputs, tweaks, and deliverables</h2>
+<p><strong>Inputs.</strong> Current hex exposure, the mean and class. Today’s fuels from LANDFIRE existing vegetation type, in the groups above. The canopy type does not show balsam fir in the understory or midstory, and those stands are left off. Acres still inside the fuel window, from state forest-health surveys where they cover the year, and from LANDFIRE Fuel Disturbance where they do not. The 10- to 15-year rate from the same order: state surveys first, LANDFIRE Annual Disturbance for the gaps, by year, agent, and severity. Forward rates for insects, disease, and wind on the hosts in the hex. A regional fire-weather change with a low, central, and high value (broad zones allowed; single climate-model pixels are not). A fall-drying flag for the two-week dry spell or a summer drought, including on wetland hexes. Spring remains the default season.</p>
+<p><strong>Tweaks.</strong> Year (5, 10, or 20). Weather envelope (the map draws the central case; the range is shown, and disagreement on class is marked). The higher envelope is what raises insect and disease fuel above recent rates. Season (spring, late-season drying, or both; late-season stays off for mesic hardwoods unless the fall flag is on). The fuel-add multiplier table stays editable, and blank cells leave the score unchanged. Insect and disease fuel can lift the score at 5, 10, and 20 years only where a cell has been accepted. A separate vegetation sensitivity for pine, oak, peat, and conifer stays optional at 20 years. Wind can be turned off. How much of the weather change passes into the exposure score, set so five years of weather alone barely moves classes. One Northwoods factor, or a few broad zones.</p>
+<p><strong>Deliverables.</strong> A change map (stable, emerging, intensifying, easing, and, for wetlands, more often available in a dry fall) with today’s exposure one toggle away. Wetland hexes keep assess locally. A popup with today’s score and class, the adjusted score and class, which lever moved it, the weather range, fuel already added, the chance of more fuel by agent over the chosen year, and whether fall drying was met. Acres emerging, intensifying, and the change in High or Very High, plus wetland acres flagged for a dry-fall trend. A month chart of starts, long-term pattern and latest year together. One context line for the end-of-century probability. The assumption table, so the run can be seen and repeated. A note on the map states that this is a proof of concept from a partial reading of the science.</p>
+</section>
+<section id="sources" class="level2">
+<h2 class="anchored" data-anchor-id="sources">Sources</h2>
+<p>Dickinson, M.B., T.F. Hutchinson, M. Dietenberger, F. Matt, and M.P. Peters. 2016. Litter species composition and topographic effects on fuels and modeled fire behavior in an oak-hickory forest. <em>PLOS ONE</em> 11: e0159997.</p>
+<p>Edgar, C.B., and J.A. Westfall. 2022. Timing and extent of forest disturbance in the Laurentian Mixed Forest. <em>Frontiers in Forests and Global Change</em> 5: 963796.</p>
+<p>Fleming, R.A., J.-N. Candau, and R.S. McAlpine. 2002. Landscape-scale analysis of interactions between insect defoliation and forest fire in central Canada. <em>Climatic Change</em> 55: 251–272.</p>
+<p>Forestry Canada Fire Danger Group. 1992. Development and structure of the Canadian Forest Fire Behavior Prediction System. Information Report ST-X-3. Ottawa.</p>
+<p>Gao, P., A.J. Terando, J.A. Kupfer, J.M. Varner, M.C. Stambaugh, T.L. Lei, and J.K. Hiers. 2021. Robust projections of future fire probability for the conterminous United States. <em>Science of the Total Environment</em> 789: 147872.</p>
+<p>Kerr, G.H., A.T. DeGaetano, C.R. Stoof, and D. Ward. 2018. Climate change effects on wildland fire risk in the Northeastern and Great Lakes states. <em>Theoretical and Applied Climatology</em> 131: 625–639.</p>
+<p>Kreye, J.K., J.M. Kane, and J.M. Varner. 2023. Multivariate roles of litter traits on moisture and flammability of temperate northeastern North American tree species. <em>Fire Ecology</em> 19: 21.</p>
+<p>LANDFIRE. 2024. Annual Disturbance, Historical Disturbance, and Fuel Disturbance attribute definitions, and the fuel rulesets that assign a surface fuel model from vegetation type, disturbance, severity, and years since disturbance. <a href="https://landfire.gov/disturbance/annualdisturbance">landfire.gov/disturbance</a>.</p>
+<p>Lucash, M.S., R.M. Scheller, B.R. Sturtevant, E.J. Gustafson, A.M. Kretchun, and J.R. Foster. 2018. More than the sum of its parts: how disturbance interactions shape forest dynamics under climate change. <em>Ecosphere</em> 9: e02293.</p>
+<p>Minnesota, Wisconsin, and Michigan natural-resource agencies. 2022–2025. Forest health annual reports and highlights. Preferred record of insect and disease disturbance where the surveys cover the year. LANDFIRE is used where they do not.</p>
+<p>Stocks, B.J. 1987. Fire potential in the spruce budworm-damaged forests of Ontario. <em>The Forestry Chronicle</em> 63: 8–14.</p>
+<p>Sutheimer, C.M., J. Meunier, I. Drobyshev, M.C. Stambaugh, S.C. Hotchkiss, E. Rebitzke, and V.C. Radeloff. 2023. Climate forcing of regional fire years in the upper Great Lakes Region, USA. <em>International Journal of Wildland Fire</em> 32: 796–813.</p>
+<p>Watt, G.A., B.J. Stocks, R.A. Fleming, and S.M. Smith. 2020. Stand breakdown and surface fuel accumulation due to spruce budworm defoliation in the boreal mixedwood forest of central Canada. <em>Canadian Journal of Forest Research</em> 50: 533–541.</p>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

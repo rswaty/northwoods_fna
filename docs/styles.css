@@ -32,19 +32,30 @@ body.page-columns.page-columns-article main.content,
   font-family: system-ui, sans-serif;
 }
 
-/* Clearer layer-control “buttons” */
+/* Clearer layer-control “buttons” — keep above legends */
 .leaflet-control-layers {
   border: 1px solid #ccc;
   border-radius: 4px;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
   padding: 0.35rem 0.5rem;
   font-size: 0.95rem;
+  z-index: 1000 !important;
+  max-width: 22rem;
+  background: #fff;
+  color: #222;
 }
 
 .leaflet-control-layers-base label {
   display: block;
-  padding: 0.2rem 0.15rem;
+  padding: 0.25rem 0.2rem;
   cursor: pointer;
+  pointer-events: auto;
+}
+
+.leaflet-bottom.leaflet-left .legend {
+  line-height: 1.35;
+  font-size: 0.9rem;
+  max-width: 16rem;
 }
 
 .legend {

@@ -1,0 +1,138 @@
+---
+title: "Climate change on the wildfire exposure map"
+subtitle: "A preliminary proof of concept for the Northwoods"
+author: "Randy Swaty"
+date: 2026-12-04
+date-format: long
+format:
+  html:
+    toc: true
+---
+
+This is a preliminary look and a proof of concept. It uses some of the published science on Great Lakes fire weather, fire probability, disturbance, and litter. It is not an exhaustive review. The switches below are starting choices a partner can turn. They are not a forecast.
+
+Today's wildfire exposure stays the base map. The score says where fire can transmit embers now. Each vegetation type gets an ember-transmission score, the neighborhood is blended, and the hex is the average. Climate is a companion view of where that exposure may strengthen over 5, 10, and 20 years. Treat, ecosystem, and defer stay tied to today's exposure and buildings. Wetlands stay **assess locally**. A future class is a reason to look closer.
+
+## Three clocks
+
+**Today's fuels.** These are the vegetation types on the hex, read before that blend. They come from LANDFIRE existing vegetation type, grouped into pine and oak, peat and conifer, and mesic northern hardwoods. Those groups carry fire differently, and that is the location under the exposure map. A hardwood-majority hex can still score high when enough pine, oak, or a hot neighborhood is in the mix.
+
+**Fuel that may be added.** Dead wood already on the ground comes from state forest-health surveys where they cover the year, and from LANDFIRE disturbance where they do not. The exposure score follows vegetation type, so this layer carries recent blowdown and insect mortality in the canopy. In the Laurentian Mixed Forest the recent rise in that disturbance is insects and disease. Wind shows no trend (Edgar and Westfall 2022). Insects and disease count as likely fuel on known canopy hosts such as balsam fir, spruce, ash, and oak. Balsam fir in the understory and midstory of another canopy is not mapped. The current spruce budworm outbreak on balsam fir and spruce is the working example: trees die over several years of defoliation, and the heaviest fuel comes a few years after they die. Drought stacks on that stress and kills more of the weakened trees. In a north-central Minnesota simulation, climate amplified tree death, while insects, wind, and harvest still dominated the acres (Lucash et al. 2018).
+
+The future view does project an increase in those fuel additions. The recent rate on each host is the floor. The higher weather envelope raises the chance that stressed hosts die and add fuel. Location stays on the hosts already in the hex, not on a climate-model pixel. That rise can lift the fuel factor at 5, 10, and 20 years, because an outbreak and the dead-fuel window both fit inside a decade. Wind stays a patchy chance with no upward trend. The increase does not change the action. Evidence that heat and drought will make pests and pathogens more damaging is limited, and the agreement on the direction is high.
+
+## Recent fuel-adding disturbance
+
+The 10- to 15-year trend comes first from state forest-health surveys. Where a survey covers the year, that record is the one used. It names the insect and separates a light defoliation year from a mortality year, and it is the better account of what hit and how hard (Minnesota, Wisconsin, and Michigan DNR, 2022–2025). In this region those surveys are mostly eastern larch beetle in tamarack, spruce budworm in balsam fir and spruce, emerald ash borer in ash, and defoliators such as spongy moth whose dead wood shows up a year or more later. LANDFIRE Annual Disturbance, stacked as Historical Disturbance, fills the years and places the surveys do not cover. It carries a type, a severity, and a year, and it does not name the pest. Where the two overlap and disagree, the state record is kept.
+
+Insects, disease, and insects/disease count as fuel added. Windthrow counts as fuel added, with no expectation of an upward trend. Fire and mechanical remove count as fuel removed. Summarize to the hex as area in that year, and as area hit at least once over the window. Adding the yearly maps together counts the same stand many times. Inventory plots through 2015 already showed the rise was insects and disease, not wind (Edgar and Westfall 2022). Severity in LANDFIRE is low, moderate, or high effect on cover, not tons of dead wood. The state survey is what distinguishes a light year from a mortality year when both exist.
+
+Fuel Disturbance, the layer already on the assessment map, keeps the latest disturbance and bins time as one year, two to five years, or six to ten. It answers what fuel change LANDFIRE has on the hex now. Where a state survey covers those years, the state call on agent, severity, and area replaces that class (LANDFIRE 2024).
+
+Balsam fir in the understory and midstory is not mapped. Existing vegetation type records the canopy, so a pine, aspen, or hardwood hex can carry balsam fir underneath. Budworm mortality in that layer is the ladder fuel that changes fire behavior in that place, which is the stand in the Ontario burns. This proof of concept follows the mapped canopy and the mapped disturbance, and it misses those places.
+
+## The fuel-add multiplier
+
+The trend and the bump are two numbers. State surveys give the rate at which host acres enter a dead-fuel window, and LANDFIRE Annual Disturbance supplies that rate only where the surveys do not cover. Fuel Disturbance says which of those acres are still inside the last 10 years. Those are the acres that could change the exposure score. The multiplier that would change it is not in hand. Filling it is expert input. Until a reviewer accepts a cell, those acres are mapped and the score stays as it is.
+
+What the records already settle is the shape of the table, not the values. Rows are the host: balsam fir and spruce, ash, oak, and windthrow. Tamarack and other peat hosts stay on the wetland trend and stay off this table. Columns are the years since death (about 0–1, 2–4, 5–8, and 9–10) and the season (spring, and summer). After about 10 years the cell is 1, which is when LANDFIRE stops adjusting fuels for that disturbance. A light defoliation year on the state map is its own row, and spongy moth stays there until oak mortality shows up.
+
+The timing in those columns comes from published fires, not from a guessed percent. In budworm-killed balsam fir in Ontario, experimental spring fires crowned and threw spot fires while the dead crowns were still in the air, and summer fires spread only after several years of crown breakage had put wood on the ground. Fire potential peaked about 5 to 8 years after mortality (Stocks 1987). Across Ontario from 1941 to 1996, large fires came disproportionately often 3 to 9 years after a budworm outbreak, later and for longer in the drier west than in the east (Fleming, Candau, and McAlpine 2002). That paper dates the window. The share of budworm-killed forest that later burned was a few percent, so the result is not a rate to put on a hex. On the same Ontario stands, balsam fir surface fuel rose by about 145 percent and crown breakage nearly tripled in the four years after a five-year defoliation (Watt, Stocks, Fleming, and Smith 2020). That figure describes the fuel. The exposure score is already an ember rating of the live vegetation, so the fuel-mass change is the stand description handed to the reviewer.
+
+Each open cell is filled from three published comparisons of the dead stand with the live stand of the same host, at one spring fire-weather day and one summer day. The number kept is the change in spotting or ember potential. Spread rate is written beside it.
+
+- **The same ember rubric.** Today's score rates each vegetation type for ember transmission. The reviewer answers those same questions for the dead stand, using the Stocks burns and the Watt fuel loads as the stand, and divides the new score by the current score. This is the comparison that matches the map. It needs the person who stands behind the current scores.
+- **The Canadian fuel types built for dead balsam fir.** The Fire Behavior Prediction System has leafless and green types for dead balsam fir mixedwood (M-3 and M-4) because those experimental fires did not behave like living mixedwood (Forestry Canada Fire Danger Group 1992). Run M-3 against living mixedwood on the spring day, and M-4 on the summer day. This row exists for balsam fir and spruce. It does not exist for ash, oak, or windthrow.
+- **LANDFIRE's own fuel-model step.** The published rulesets already send vegetation type, disturbance, severity, and years since disturbance to a new surface fuel model. Compare spotting distance for the two models at the same moisture and wind. This is the comparison that covers ash, oak, and windthrow. The reviewer drops any ruleset call that is wrong for this region.
+
+A cell is filled only when two of the comparisons available for that host agree on direction and on a rough size. Otherwise it stays blank. The accepted value is applied to the disturbed acres, the hex is averaged again, and the score stays on the 0–100 scale. The same accepted table is used at 5, 10, and 20 years. What changes is the share of host acres expected to be inside the window in that year. The recent annual rate on each host is the floor. The higher weather envelope can raise the rate of new mortality. Acres leave the window about 10 years after they die. The assessment already multiplies the Goldilocks urgency score when fuel has been added. That factor stays on the urgency score.
+
+**When those fuels can burn.** Most modern starts are in spring, in last year's litter after snowmelt, when a few dry days are often enough. Fall is a new fuel layer. Sugar maple, basswood, and yellow birch lie flat, pack into a mat, and stay against damp soil. Yellow birch holds water and burns poorly; sugar maple and basswood are intermediate; oak curls, dries faster, and carries more readily (Dickinson et al. 2016; Kreye, Kane, and Varner 2023). A loose dry leaf can burn within hours. A fresh hardwood mat usually needs on the order of two weeks without a wetting rain after the leaves are down, and many closed stands still only creep or go out. That dry stretch has to fit between leaf-off and the next soaking rain or snow, so it is not an every-fall event. The fall fire season is the shorter of the two.
+
+A dry August and September breaks that rule. New leaves then fall onto duff that is already dry, and the fire that matters is in the organic layer. October 2026 in the Upper Peninsula, including the Ridge Fire in Marquette County, was that case. Fire-scar records across the peninsula also place climate-synchronized fire years mainly late in the growing season (Sutheimer et al. 2023). Published fire-weather work for the Northeast and Great Lakes shows a modest rise in the index itself, an earlier season, and longer runs of dangerous days, with a fairly even pattern across the region (Kerr et al. 2018).
+
+By the end of the century, fire probability in Upper Great Lakes pyromes is projected to rise from about 0.05–0.07 to about 0.11–0.14, nearly a 120% increase (Gao et al. 2021). That figure sits beside the map. It is not drawn on the hexes.
+
+## Worked examples
+
+Each hex is 10,000 acres. The acres, the live ember scores, and the multipliers are round stand-ins so the arithmetic can be checked. A reviewer can replace any multiplier. The official cells are still blank. High exposure, the bottom of the two highest classes, begins at 60. The score on the disturbed acres is the live score times the multiplier, capped at 100, and the hex is averaged again. The action stays the one assigned from today's exposure and buildings.
+
+On the ground, the multipliers follow the Ontario burns. In budworm-killed balsam fir, spring fire crowned and threw spots while the dead crowns were still in the air, and summer fire usually failed until several years of breakage had put the wood on the ground. The heavy years were about 5 to 8 after death (Stocks 1987). After about 10 years the fine fuel has decomposed and the understory has filled in, and the multiplier returns to 1.
+
+| Dead balsam-spruce canopy | Spring | Summer | On the ground |
+| --- | --- | --- | --- |
+| 0–1 year | 1.10 | 1.00 | Dead crowns still attached. A spring fire can crown. After green-up, a summer fire usually sits down. |
+| 2–4 years | 1.15 | 1.00 | Bark starts to peel and some tops break. Spring spotting picks up. Summer is still stalled by green understory. |
+| 5–8 years | 1.25 | 1.10 | Peak breakage. Spring fire crowns and can spot hundreds of meters on peeling bark and fine twigs. Summer fire can spread in the downed wood. |
+| 9–10 years | 1.10 | 1.05 | Fine fuel is decomposing and the understory is closing. |
+| After 10 years | 1.00 | 1.00 | Out of the window. |
+
+Windthrow uses 1.15 in both seasons through year 10, because the crowns are on the ground from the day of the storm, with less of the standing-dead bark column. Oak or ash mortality uses 1.10 from years 2 to 10. A light defoliation year uses 1.00. The live scores used below are 70 for balsam-spruce canopy, 55 for oak, and 65 for the blown mixed stand.
+
+LANDFIRE enters in three places, and the state survey outranks it wherever the survey covers the year. Existing vegetation type names the canopy and supplies the live score. It does not see balsam fir under another canopy. Annual Disturbance, one year at a time, supplies the year, the type, and a low, moderate, or high effect on cover where the state plane did not map that year. Fuel Disturbance keeps only the latest event and bins time as one year, two to five, or six to ten. That bin says the acre is still inside today's 10-year fuel adjustment. The age at 5, 10, or 20 years comes from the disturbance year, not from that bin. A pixel coded insects, high severity, two to five years is not "five" and is not "two."
+
+**A budworm pulse on fir-spruce canopy.** Today's hex mean is 56. The state survey says spruce budworm killed 3,000 acres of balsam-spruce canopy, centered 3 years ago. LANDFIRE Fuel Disturbance may show insects at high or moderate severity in the two-to-five-year bin. The survey sets the agent, the mortality, and the year 3. Those acres are 30 percent of the hex. The added points are 0.30 × 70 × (multiplier − 1).
+
+Today, age 3. Spring multiplier 1.15, so the mean goes to 59. Summer stays 56. On a spring day a fire in the dead fir can crown and start to spot. After green-up it usually does not carry. The class stays below 60.
+
+At 5 years the trees are 8 years dead. Spring multiplier 1.25, and the mean goes to 61. That crosses 60, so the hex is Emerging. Summer multiplier 1.10, and the mean goes to 58, still short of 60. On the ground this is the heavy window: broken crowns, a deeper layer of dead wood, spring spots carried on bark and twigs, and a summer fire that can finally spread. A neighbor hex that is already 62 would go to about 67 in that same spring and be Intensifying. The action on either hex stays what today's exposure and buildings already assigned.
+
+At 10 years the pulse is about 13 years dead. The multiplier is 1 and the mean is 56 again. The tops are down, the fine fuel is thinning, and young trees are filling the gaps. At 20 years the same 3,000 acres are long out of the window. They do not raise the score.
+
+**A steady budworm rate.** Today's mean is 54, and this canopy has been losing about 400 acres of fir and spruce a year. The state surveys, stacked, are that rate. In a year the plane did not fly, LANDFIRE Annual Disturbance is the filler: an insects class of moderate or high severity on fir-spruce vegetation is read as this same mortality, and a low-severity year stays at a multiplier of 1. Fuel Disturbance would show only the latest patch, so it is not the source of the 400-acre rate.
+
+Ages 1 through 10 are all present at once. With the multipliers above, a spring look adds about 4.9 points and a summer look adds about 1.4. At 5 years and at 10 years the spring mean is about 59 and the summer mean is about 55. Both stay below 60. On the ground, any one spring, roughly 1,600 acres are in the heavy 5-to-8-year condition and can crown and spot, while newer mortality still has its crowns in the air and older mortality is already softening.
+
+A higher weather envelope that raised new mortality to 600 acres a year from year 10 on is outside the window at the 10-year look, because those trees have just died. At 20 years the window is made of deaths from years 10 through 19. The spring mean goes to about 61 and the hex is Emerging. The summer mean goes to about 56 and stays put. The 400 and the 600 are for the arithmetic.
+
+**Light oak defoliation, then a smaller death.** Today's mean is 48. The state survey maps 2,000 acres of light spongy moth. LANDFIRE may call the same pixels insects, and it may call the severity moderate because cover dipped. The survey says light defoliation, so the multiplier is 1.00 and the mean stays 48. On the ground the canopy is thin for a season and the oaks are alive. The litter was already able to carry a spring fire.
+
+Two years later the survey records 800 acres of oak mortality. Multiplier 1.10. Those acres add about 0.4 points, so the mean is about 48 at 5 years (the oaks have been dead about 3 years) and about 48 at 10 years (about 8 years dead). Falling limbs add wood. The fire that matters is still a spring litter fire. At 20 years those 800 acres are out of the window and the mean is 48. The class never moves. Emerald ash borer is the same shape on a smaller share of the canopy: the state survey has to say the ash has died, the multiplier is 1.10 while the snags are in the 2-to-10-year window, and a few hundred acres do not carry a hex across 60.
+
+**Windthrow.** Today's mean is 50. Eight hundred acres blow down this year. LANDFIRE Annual Disturbance types that as windthrow, separate from insects, and Fuel Disturbance will carry it until the 10-year bin expires. There is no insect to name. Severity high is the case that takes 1.15. A low-severity wind pixel stays at 1. The 800 acres add about 0.8 points, so the mean is about 51 at 5 years and at 10 years, in spring and in summer. The jackstraw can burn in the first summer because the fuel is already on the ground. Spotting is weaker than in standing dead fir. At 20 years the multiplier is back to 1 and the mean is 50. The rate of new windthrow does not rise, so year 20 has no larger wind share waiting.
+
+**Fir under another canopy, and tamarack.** A hardwood hex at 35, where the state survey maps budworm in understory and midstory balsam fir, stays at 35 at 5, 10, and 20 years. Existing vegetation type says hardwood, so LANDFIRE would read an insects pixel as the canopy host and would often call the severity low, because the canopy cover barely changed. The survey is what reveals the fir. Those acres are left off the balsam row. On the ground this is the stand that changes the fire: dead fir under the hardwoods is the ladder, and a spring surface fire can climb and spot. The score still follows the hardwood canopy.
+
+A peat hex with 4,000 acres of eastern larch beetle stays off this multiplier. The state survey names the beetle. LANDFIRE existing vegetation type is what marks the hex as peat, and an insects class there is tamarack rather than fir. The exposure class is unchanged at 5, 10, and 20 years. The action stays assess locally. A dry fall can still flag the hex as more often available, which is the wetland trend, most plausibly at 20 years.
+
+## How a hex changes
+
+Each hex keeps its current score. A regional change in fire weather may raise it only partway. Insect or disease mortality on balsam fir, spruce, ash, or oak can lift the disturbed acres at any of the three years, once a reviewer has accepted a multiplier for that host, year, and season. Until then the score is unchanged. An optional later factor can also lift pine, oak, peat, and conifer. Mesic hardwoods stay quiet unless the fall rule is met: about two dry weeks after leaf-off, or a summer drought that has already dried the organic soil. Inside a hardwood hex, ridges, sandy ground, and mixed oak and pine qualify first. Classes use today's numeric breaks. **Emerging** crosses into High or Very High. **Intensifying** is already there and rises further. **Stable** holds its class. A drop appears only in a wetter case.
+
+Wetland hexes keep the action **assess locally** and stay out of the Goldilocks ranking. On the climate layer they get their own trend, not Emerging or Intensifying. In a normal year they stay quiet. With the late-season lever on, a dry August and September marks them **more often available in a dry fall**: more years when fire can sit in the peat until snow. A wetter case can mark them less often available. Five and ten years rarely light this trend. At 20 years, peat and conifer can take the fuel-sensitivity switch. Existing vegetation type identifies the hex. The trend is the weather.
+
+## Inputs, tweaks, and deliverables
+
+**Inputs.** Current hex exposure, the mean and class. Today's fuels from LANDFIRE existing vegetation type, in the groups above. The canopy type does not show balsam fir in the understory or midstory, and those stands are left off. Acres still inside the fuel window, from state forest-health surveys where they cover the year, and from LANDFIRE Fuel Disturbance where they do not. The 10- to 15-year rate from the same order: state surveys first, LANDFIRE Annual Disturbance for the gaps, by year, agent, and severity. Forward rates for insects, disease, and wind on the hosts in the hex. A regional fire-weather change with a low, central, and high value (broad zones allowed; single climate-model pixels are not). A fall-drying flag for the two-week dry spell or a summer drought, including on wetland hexes. Spring remains the default season.
+
+**Tweaks.** Year (5, 10, or 20). Weather envelope (the map draws the central case; the range is shown, and disagreement on class is marked). The higher envelope is what raises insect and disease fuel above recent rates. Season (spring, late-season drying, or both; late-season stays off for mesic hardwoods unless the fall flag is on). The fuel-add multiplier table stays editable, and blank cells leave the score unchanged. Insect and disease fuel can lift the score at 5, 10, and 20 years only where a cell has been accepted. A separate vegetation sensitivity for pine, oak, peat, and conifer stays optional at 20 years. Wind can be turned off. How much of the weather change passes into the exposure score, set so five years of weather alone barely moves classes. One Northwoods factor, or a few broad zones.
+
+**Deliverables.** A change map (stable, emerging, intensifying, easing, and, for wetlands, more often available in a dry fall) with today's exposure one toggle away. Wetland hexes keep assess locally. A popup with today's score and class, the adjusted score and class, which lever moved it, the weather range, fuel already added, the chance of more fuel by agent over the chosen year, and whether fall drying was met. Acres emerging, intensifying, and the change in High or Very High, plus wetland acres flagged for a dry-fall trend. A month chart of starts, long-term pattern and latest year together. One context line for the end-of-century probability. The assumption table, so the run can be seen and repeated. A note on the map states that this is a proof of concept from a partial reading of the science.
+
+## Sources
+
+Dickinson, M.B., T.F. Hutchinson, M. Dietenberger, F. Matt, and M.P. Peters. 2016. Litter species composition and topographic effects on fuels and modeled fire behavior in an oak-hickory forest. *PLOS ONE* 11: e0159997.
+
+Edgar, C.B., and J.A. Westfall. 2022. Timing and extent of forest disturbance in the Laurentian Mixed Forest. *Frontiers in Forests and Global Change* 5: 963796.
+
+Fleming, R.A., J.-N. Candau, and R.S. McAlpine. 2002. Landscape-scale analysis of interactions between insect defoliation and forest fire in central Canada. *Climatic Change* 55: 251–272.
+
+Forestry Canada Fire Danger Group. 1992. Development and structure of the Canadian Forest Fire Behavior Prediction System. Information Report ST-X-3. Ottawa.
+
+Gao, P., A.J. Terando, J.A. Kupfer, J.M. Varner, M.C. Stambaugh, T.L. Lei, and J.K. Hiers. 2021. Robust projections of future fire probability for the conterminous United States. *Science of the Total Environment* 789: 147872.
+
+Kerr, G.H., A.T. DeGaetano, C.R. Stoof, and D. Ward. 2018. Climate change effects on wildland fire risk in the Northeastern and Great Lakes states. *Theoretical and Applied Climatology* 131: 625–639.
+
+Kreye, J.K., J.M. Kane, and J.M. Varner. 2023. Multivariate roles of litter traits on moisture and flammability of temperate northeastern North American tree species. *Fire Ecology* 19: 21.
+
+LANDFIRE. 2024. Annual Disturbance, Historical Disturbance, and Fuel Disturbance attribute definitions, and the fuel rulesets that assign a surface fuel model from vegetation type, disturbance, severity, and years since disturbance. [landfire.gov/disturbance](https://landfire.gov/disturbance/annualdisturbance).
+
+Lucash, M.S., R.M. Scheller, B.R. Sturtevant, E.J. Gustafson, A.M. Kretchun, and J.R. Foster. 2018. More than the sum of its parts: how disturbance interactions shape forest dynamics under climate change. *Ecosphere* 9: e02293.
+
+Minnesota, Wisconsin, and Michigan natural-resource agencies. 2022–2025. Forest health annual reports and highlights. Preferred record of insect and disease disturbance where the surveys cover the year. LANDFIRE is used where they do not.
+
+Stocks, B.J. 1987. Fire potential in the spruce budworm-damaged forests of Ontario. *The Forestry Chronicle* 63: 8–14.
+
+Sutheimer, C.M., J. Meunier, I. Drobyshev, M.C. Stambaugh, S.C. Hotchkiss, E. Rebitzke, and V.C. Radeloff. 2023. Climate forcing of regional fire years in the upper Great Lakes Region, USA. *International Journal of Wildland Fire* 32: 796–813.
+
+Watt, G.A., B.J. Stocks, R.A. Fleming, and S.M. Smith. 2020. Stand breakdown and surface fuel accumulation due to spruce budworm defoliation in the boreal mixedwood forest of central Canada. *Canadian Journal of Forest Research* 50: 533–541.
