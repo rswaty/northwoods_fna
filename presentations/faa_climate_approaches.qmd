@@ -162,7 +162,12 @@ Then we calculated a focal statistic to "average" risk so that isolated pixels d
 </svg>
 ```
 
-~6,900 hexes · ~10,000 acres each · [Dashboard](https://rswaty.github.io/northwoods_fna/)
+- ~6,900 hexes · ~10,000 acres each · [Dashboard](https://rswaty.github.io/northwoods_fna/)
+- **WFE** — Wildfire Exposure Risk (Beverly / Zeil / Pickhardt): where fire can run and throw embers *today* (LANDFIRE EVT fuels)
+- **Buildings** — Wildfire Risk to Communities **Building Density** (USFS / wildfirerisk.org): footprints ≥40 m² (homes, cabins, camps, commercial) as the **people proxy**; AOI quintiles → Very Low … Very High
+- **LANDFIRE EVT** — flags plantations (protect), peat/wetlands (assess locally), and pine/oak (ecosystem safety net)
+- **Action** — first-match cascade; one label per hex. Treat near communities when High/VH WFE meets Moderate+ buildings, or Moderate WFE meets Very High buildings
+- **Goldilocks** — people-first score on actionable hexes only; LANDFIRE Fuel Disturbance (fuel-add) raises urgency; show top 5 / 10 / 15%
 
 ## People × exposure
 
