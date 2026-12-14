@@ -30,7 +30,7 @@ Use a combination of "elegant" Northwoods wide approaches and more indepth case 
 Need to estimate magnitude of the issue for 5, 10, 20 years then add this to maps if possible. Magnitude means a change in exposure class, and the acres in those classes, with a low-to-high range. The action on the hex stays the one assigned from today's exposure and buildings.
 
 
-## Crayon approach for January-June 2026
+## Rapid approach for January-June 2026
 
 ### Fold in MACA data (https://www.climatologylab.org/maca.html) **
 * Pick climate variables related to fire based on mean, low and high scenarios to get ranges.
@@ -55,12 +55,12 @@ Need to estimate magnitude of the issue for 5, 10, 20 years then add this to map
 * Keep an assumption table beside the map so every multiplier, zone, and threshold is visible and easy to swap.
 
 
-**Limitations of the crayon approach**
+**Limitations of the Rapid approach**
 
-1. It does not capture interactions. Budworm removes host trees, then quiets. Drought on a dead stand is different from drought on a live one. Harvest can take the fuel first. The crayon stack treats weather and fuel-add as separate dials.
+1. It does not capture interactions. Budworm removes host trees, then quiets. Drought on a dead stand is different from drought on a live one. Harvest can take the fuel first. The Rapid stack treats weather and fuel-add as separate dials.
 2. A straight line through recent disturbance assumes the insects still have trees. That is wrong for budworm boom/bust, and it can overstate fuel at 20 years.
 3. Multipliers are starting guesses until a reviewer signs off. They are not calibrated to Northwoods burns. Blank cells leave the score unchanged, so the map can look quiet where we are simply unsure.
-4. We keep today's vegetation types. The crayon can raise or lower how often those fuels burn. It cannot rebuild the forest when fir drops out and pine, oak, or hardwood take more of the mix.
+4. We keep today's vegetation types. The Rapid approach can raise or lower how often those fuels burn. It cannot rebuild the forest when fir drops out and pine, oak, or hardwood take more of the mix.
 5. Broad weather zones smear lake-effect, topography, and local drying. That is intentional for speed. It is not a local fire-weather forecast.
 6. Understory balsam fir is mostly invisible in LANDFIRE canopy maps, so ladder-fuel mortality under hardwoods is easy to miss.
 7. Wetlands get a dry-fall flag, not a peat-fire model. "Assess locally" stays the action.
@@ -78,13 +78,13 @@ The January–June work puts a magnitude on the current map at 5, 10, and 20 yea
 ### What the longer work adds
 
 * **Hosts run out.** The line through annual disturbance keeps feeding insects after the trees are gone. Budworm removes balsam fir and spruce, then quiets until the next cohort is large enough. In this forest that return is on the order of 30–40 years. The heavy fuel window is about 5–8 years after the trees die, and the extra fuel is largely gone after about 10 (Stocks 1987). Use that shape on the 20-year look. Keep the straight line until a real cycle is in hand. Wind stays its own pulse, with no upward trend (Edgar and Westfall 2022).
-* **The vegetation itself moves.** MACA changes how often today's fuels can burn. Over a few decades the fuels change too: less fir and spruce where budworm and a warmer climate take them, and a different mix of pine, oak, and hardwood. Hardwoods still mostly wait on a dry fall. That is a new exposure surface. Garrett's LANDIS-II runs are how we get it, on northern Wisconsin and the western Upper Peninsula.
+* **The vegetation itself moves.** MACA changes how often today's fuels can burn. Over a few decades the fuels change too: less fir and spruce where budworm and a warmer climate take them, and a different mix of pine, oak, and hardwood. Hardwoods still mostly wait on a dry fall. That is a new exposure surface. Garrett's LANDIS-II runs are how we get it, on northern Wisconsin and the western Upper Peninsula. A multiplier on today's vegetation cannot build that surface — that is Robust work.
 * **Interactions, then people.** Drought on weakened trees, wind on a dead stand, harvest that takes the fuel first. In a published simulation, climate amplified tree death, while insects, wind, and harvest still set most of the acres (Lucash et al. 2018). We want that reading for Garrett's domain, then the consequence for fire near communities. The overlap is the map that matters.
 
 ### How the near-term work and the longer work fit together
 
 * **Through mid-2026, Northwoods-wide.** MACA low / mean / high as one weather envelope, in broad zones. Disturbance as a fuel-add rate, with the range reported. The hex writeup is `climate_exposure_poc.qmd`.
-* **LANDIS checks the crayon number.** On Garrett's domain, ask whether the 20-year figure still points the right way at mid-century, and where the vegetation type on the hex should change. This round keeps LANDIS on those case studies. The region-wide layer stays the weather envelope plus the disturbance rate.
+* **LANDIS checks the Rapid number.** On Garrett's domain, ask whether the 20-year figure still points the right way at mid-century, and where the vegetation type on the hex should change. This round keeps LANDIS on those case studies. The region-wide layer stays the weather envelope plus the disturbance rate.
 * **Context beside the map.** Kerr et al. 2018: a modest rise in fire danger, an earlier season, and longer runs of dangerous days, fairly even across the Northeast and Great Lakes. Gao et al. 2021: Upper Great Lakes fire probability from about 0.05–0.07 to about 0.11–0.14 by the end of the century. These stay beside the map until Garrett's fire chart and the historical record tie weather to starts here.
 
 ### Open for Garrett
@@ -97,10 +97,10 @@ The January–June work puts a magnitude on the current map at 5, 10, and 20 yea
 
 Do not run both as parallel full forest models. Split the jobs.
 
-* **LANDIS-II (Garrett's tool).** Process-based succession, insects, wind, fire, and climate on northern Wisconsin and the western Upper Peninsula. Best for where the forest itself changes: fir and spruce drop out, pine / oak / hardwood take more of the mix, and dead-wood pulses move through time. That is the gap the crayon cannot close. First use: check whether the 20-year crayon number still points the right way at mid-century, and where the vegetation type on the hex should actually change.
+* **LANDIS-II (Garrett's tool).** Process-based succession, insects, wind, fire, and climate on northern Wisconsin and the western Upper Peninsula. Best for where the forest itself changes: fir and spruce drop out, pine / oak / hardwood take more of the mix, and dead-wood pulses move through time. That is the gap Rapid cannot close. First use: check whether the 20-year Rapid number still points the right way at mid-century, and where the vegetation type on the hex should actually change.
 * **SyncroSim / ST-Sim.** State-and-transition scenario libraries, management pathways, partner workshops, and Monte Carlo uncertainty. Better for comparing what we do (thin, prescribed fire, defer, salvage) and for packaging results people can rerun without rebuilding LANDIS for every ask.
 * **Synergy that makes sense.** LANDIS supplies forest composition, biomass, and transition rates under climate. ST-Sim turns those into cover-class transitions and runs land-use, harvest, and prescribed-fire scenarios on top (this coupling has been used elsewhere, including Quebec St. Lawrence work; SyncroSim can also call external R or Python at runtime). For Northwoods FAA: LANDIS on the WI / western UP case studies → pull species mix and dead-wood windows into exposure-like classes → SyncroSim as the scenario shell for treat vs leave it near communities.
-* **Order of work.** Crayon first, Northwoods-wide, through mid-2026. Then LANDIS as the mid-century check on Garrett's domain. Add SyncroSim only if partners need a reusable scenario library. If the only need is "does the crayon number still point the right way," LANDIS alone is enough.
+* **Order of work.** Rapid first, Northwoods-wide, through mid-2026. Then LANDIS as the mid-century check on Garrett's domain. Add SyncroSim only if partners need a reusable scenario library. If the only need is "does the Rapid number still point the right way," LANDIS alone is enough.
 
 ### Sources named above
 

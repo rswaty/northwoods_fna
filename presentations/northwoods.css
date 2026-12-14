@@ -130,15 +130,38 @@
   color: #555;
 }
 
+/* Slide figures */
+.reveal img.slide-fig {
+  max-height: 680px;
+  width: auto;
+  display: block;
+}
+
+.reveal img.slide-fig-sm {
+  max-height: 520px;
+  width: auto;
+  display: block;
+}
+
 /* Approach flow diagram */
 .reveal .approach-flow {
   display: block;
   width: 100%;
   max-height: 280px;
-  margin-top: 1.2em;
+  margin-top: 0.8em;
+}
+
+.reveal .approach-flow.tall {
+  max-height: 400px;
 }
 
 .reveal .approach-flow text {
   font-family: inherit;
+}
+
+/* Cap empty <br> stacking in two-column slides */
+.reveal .columns p:empty,
+.reveal .columns br + br {
+  display: none;
 }
 

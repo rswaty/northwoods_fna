@@ -1,0 +1,355 @@
+---
+title: "Fire Action Assessment & Climate Approaches"
+subtitle: "Rapid now · Robust next"
+author: "Randy Swaty"
+institute: "The Nature Conservancy"
+date: "December 14, 2026"
+
+format:
+  revealjs:
+    theme: simple
+    css: northwoods.css
+    center: false
+    slide-number: false
+    width: 1600
+    height: 900
+    margin: 0.04
+---
+
+# Agenda
+
+::::: columns
+::: {.column width="48%"}
+
+1. **Fire Action Assessment** — what to do where
+2. **Rapid** climate approach — mid-2026 companion map
+3. **Robust** climate approach — LANDIS-II + SyncroSim
+4. **Asks** — funder & university partners
+
+:::
+::: {.column width="52%"}
+![](nw_aoi.jpg){.slide-fig}
+:::
+:::::
+
+# Fire Action Assessment
+
+## Why it matters
+
+::::: columns
+::: {.column width="48%"}
+
+- Historically ~**1.2M** acres burned / year
+- Recently ~**15k** acres / year (Duck Lake ~21k in 2012)
+- Exposure is concentrated — capacity is not
+
+*LANDFIRE + Short fire occurrence*
+
+:::
+::: {.column width="52%"}
+![](mfri.jpg){.slide-fig}
+:::
+:::::
+
+## Where exposure is high today
+
+::::: columns
+::: {.column width="40%"}
+
+- NE Minnesota
+- N-central Wisconsin
+- E Upper Peninsula
+- N-central Lower Peninsula
+
+*Wildfire Exposure (WFE) · LANDFIRE EVT*
+
+:::
+::: {.column width="60%"}
+![](wfe.jpg){.slide-fig}
+:::
+:::::
+
+## Goals
+
+::::: columns
+::: {.column width="52%"}
+
+- Actions, not only heat maps
+- People **and** ecosystems in one frame
+- **Goldilocks** short list — top 5 / 10 / 15%
+- Rules visible, tweakable, repeatable
+
+*Duck Lake Fire — heterogeneous effects; ~21k acres*
+
+:::
+::: {.column width="48%"}
+![](fire_lake_mosaic.jpg){.slide-fig}
+:::
+:::::
+
+## The approach
+
+```{=html}
+<svg class="approach-flow" viewBox="0 0 1480 230" width="100%" role="img" aria-label="Flow from inputs through rules and action class to a Goldilocks short list">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2f5d50"/>
+    </marker>
+  </defs>
+
+  <rect x="8" y="42" width="250" height="140" fill="#f4f7f5" stroke="#2f5d50" stroke-width="2.5"/>
+  <text x="133" y="82" text-anchor="middle" fill="#2f5d50" font-size="26" font-weight="600">Inputs</text>
+  <text x="133" y="120" text-anchor="middle" fill="#26332e" font-size="20">WFE · buildings</text>
+  <text x="133" y="150" text-anchor="middle" fill="#26332e" font-size="20">LANDFIRE EVT</text>
+
+  <line x1="258" y1="112" x2="318" y2="112" stroke="#2f5d50" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <rect x="320" y="42" width="250" height="140" fill="#f4f7f5" stroke="#2f5d50" stroke-width="2.5"/>
+  <text x="445" y="66" text-anchor="middle" fill="#2f5d50" font-size="22" font-weight="600">First-match rules</text>
+  <text x="445" y="86" text-anchor="middle" fill="#6b756f" font-size="14">first yes wins; stop</text>
+  <text x="340" y="110" text-anchor="start" fill="#26332e" font-size="16">1  PLANTATION</text>
+  <text x="340" y="130" text-anchor="start" fill="#26332e" font-size="16">2  PEAT / WETLAND</text>
+  <text x="340" y="150" text-anchor="start" fill="#26332e" font-size="16">3  PEOPLE × EXPOSURE</text>
+  <text x="340" y="170" text-anchor="start" fill="#26332e" font-size="16">4  PINE / OAK · ELSE DEFER</text>
+
+  <line x1="570" y1="112" x2="630" y2="112" stroke="#2f5d50" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <rect x="632" y="42" width="250" height="140" fill="#f4f7f5" stroke="#2f5d50" stroke-width="2.5"/>
+  <text x="757" y="82" text-anchor="middle" fill="#2f5d50" font-size="26" font-weight="600">Action class</text>
+  <text x="757" y="120" text-anchor="middle" fill="#26332e" font-size="20">One label per hex</text>
+  <text x="757" y="150" text-anchor="middle" fill="#6b756f" font-size="17">Protect · assess · treat</text>
+  <text x="757" y="174" text-anchor="middle" fill="#6b756f" font-size="17">ecosystem · defer</text>
+
+  <line x1="882" y1="112" x2="942" y2="112" stroke="#2f5d50" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <rect x="944" y="42" width="250" height="140" fill="#f4f7f5" stroke="#2f5d50" stroke-width="2.5"/>
+  <text x="1069" y="82" text-anchor="middle" fill="#2f5d50" font-size="24" font-weight="600">People-first rank</text>
+  <text x="1069" y="120" text-anchor="middle" fill="#26332e" font-size="20">Score actionable hexes</text>
+  <text x="1069" y="150" text-anchor="middle" fill="#6b756f" font-size="17">Skip defer &amp; wetland</text>
+
+  <line x1="1194" y1="112" x2="1254" y2="112" stroke="#2f5d50" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <rect x="1256" y="42" width="216" height="140" fill="#2f5d50" stroke="#2f5d50" stroke-width="2.5"/>
+  <text x="1364" y="92" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="600">Goldilocks</text>
+  <text x="1364" y="128" text-anchor="middle" fill="#ffffff" font-size="20">Top 5 / 10 / 15%</text>
+  <text x="1364" y="158" text-anchor="middle" fill="#d7e4de" font-size="17">short list</text>
+</svg>
+```
+
+~6,900 hexes · ~10,000 acres each · [Dashboard](https://rswaty.github.io/northwoods_fna/)
+
+## People × exposure
+
+::::: columns
+::: {.column width="36%"}
+
+- Building density × WFE
+- Only a few hexes are both **high**
+- Goldilocks starts here
+
+:::
+::: {.column width="64%"}
+![](../outputs/maps/bivariate_wfe_building.png){.slide-fig}
+:::
+:::::
+
+## Seasonality we already know
+
+::::: columns
+::: {.column width="40%"}
+
+- Spring peak every year
+- Smaller fall pulse
+- Rapid asks: **how does this envelope shift?**
+
+:::
+::: {.column width="60%"}
+![](ridgeline.png){.slide-fig}
+:::
+:::::
+
+# Climate approaches
+
+## Rapid and Robust
+
+```{=html}
+<svg class="approach-flow tall" viewBox="0 0 1480 400" width="100%" role="img" aria-label="Rapid versus Robust climate approaches">
+  <defs>
+    <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2f5d50"/>
+    </marker>
+  </defs>
+
+  <rect x="20" y="20" width="700" height="360" fill="#f4f7f5" stroke="#2f5d50" stroke-width="3"/>
+  <rect x="20" y="20" width="700" height="64" fill="#2f5d50"/>
+  <text x="370" y="62" text-anchor="middle" fill="#ffffff" font-size="34" font-weight="600">Rapid</text>
+  <text x="50" y="120" fill="#26332e" font-size="24" font-weight="600">Through mid-2026 · Northwoods-wide</text>
+  <text x="50" y="170" fill="#26332e" font-size="22">• MACA fire-weather envelope (low / mean / high)</text>
+  <text x="50" y="210" fill="#26332e" font-size="22">• Fuel-add from insects, disease, wind</text>
+  <text x="50" y="250" fill="#26332e" font-size="22">• Companion change map at 5 · 10 · 20 years</text>
+  <text x="50" y="290" fill="#26332e" font-size="22">• Actions stay as assigned today</text>
+  <text x="50" y="340" fill="#6b756f" font-size="20">Speed + magnitude · broad zones</text>
+
+  <rect x="760" y="20" width="700" height="360" fill="#f4f7f5" stroke="#2f5d50" stroke-width="3"/>
+  <rect x="760" y="20" width="700" height="64" fill="#1e3d34"/>
+  <text x="1110" y="62" text-anchor="middle" fill="#ffffff" font-size="34" font-weight="600">Robust</text>
+  <text x="790" y="120" fill="#26332e" font-size="24" font-weight="600">Case studies · mid-century check</text>
+  <text x="790" y="170" fill="#26332e" font-size="22">• LANDIS-II: forest change under climate</text>
+  <text x="790" y="210" fill="#26332e" font-size="22">• SyncroSim: treat vs leave scenarios</text>
+  <text x="790" y="250" fill="#26332e" font-size="22">• Interactions, host cycles, new fuels</text>
+  <text x="790" y="290" fill="#26332e" font-size="22">• WI + western UP (Garrett's domain)</text>
+  <text x="790" y="340" fill="#6b756f" font-size="20">Process + partner scenarios</text>
+</svg>
+```
+
+# Rapid
+
+## Pipeline and products
+
+```{=html}
+<svg class="approach-flow" viewBox="0 0 1480 240" width="100%" role="img" aria-label="Rapid climate pipeline">
+  <defs>
+    <marker id="arr3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2f5d50"/>
+    </marker>
+  </defs>
+
+  <rect x="10" y="40" width="280" height="150" fill="#f4f7f5" stroke="#2f5d50" stroke-width="2.5"/>
+  <text x="150" y="95" text-anchor="middle" fill="#2f5d50" font-size="24" font-weight="600">MACA weather</text>
+  <text x="150" y="135" text-anchor="middle" fill="#26332e" font-size="18">High fire-weather days</text>
+  <text x="150" y="165" text-anchor="middle" fill="#6b756f" font-size="17">low · mean · high</text>
+
+  <line x1="290" y1="115" x2="350" y2="115" stroke="#2f5d50" stroke-width="2.5" marker-end="url(#arr3)"/>
+
+  <rect x="352" y="40" width="280" height="150" fill="#f4f7f5" stroke="#2f5d50" stroke-width="2.5"/>
+  <text x="492" y="95" text-anchor="middle" fill="#2f5d50" font-size="24" font-weight="600">Fuel already added</text>
+  <text x="492" y="135" text-anchor="middle" fill="#26332e" font-size="18">DNR surveys + LANDFIRE</text>
+  <text x="492" y="165" text-anchor="middle" fill="#6b756f" font-size="17">budworm · moth · wind</text>
+
+  <line x1="632" y1="115" x2="692" y2="115" stroke="#2f5d50" stroke-width="2.5" marker-end="url(#arr3)"/>
+
+  <rect x="694" y="40" width="280" height="150" fill="#f4f7f5" stroke="#2f5d50" stroke-width="2.5"/>
+  <text x="834" y="95" text-anchor="middle" fill="#2f5d50" font-size="24" font-weight="600">Simple multipliers</text>
+  <text x="834" y="135" text-anchor="middle" fill="#26332e" font-size="18">Host · years since death</text>
+  <text x="834" y="165" text-anchor="middle" fill="#6b756f" font-size="17">editable · reviewer sign-off</text>
+
+  <line x1="974" y1="115" x2="1034" y2="115" stroke="#2f5d50" stroke-width="2.5" marker-end="url(#arr3)"/>
+
+  <rect x="1036" y="40" width="420" height="150" fill="#2f5d50" stroke="#2f5d50" stroke-width="2.5"/>
+  <text x="1246" y="90" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="600">Companion change map</text>
+  <text x="1246" y="130" text-anchor="middle" fill="#d7e4de" font-size="18">Stable · Emerging · Intensifying</text>
+  <text x="1246" y="162" text-anchor="middle" fill="#d7e4de" font-size="18">Acres at High / VH · 5 / 10 / 20 yr</text>
+</svg>
+```
+
+- Companion map + today's exposure toggle · assumption table · practitioner gut-check
+- Today's FAA actions stay — climate is a reason to look closer
+- Wetlands: dry-fall flag only; still **assess locally**
+
+## Limitations (honest)
+
+::::: columns
+::: {.column width="55%"}
+
+- No interactions (drought × dead stand × harvest)
+- Straight-line disturbance ignores host boom / bust
+- Multipliers are guesses until signed off
+- Keeps **today's** vegetation types
+- Broad weather zones — not a local forecast
+- Understory balsam mostly invisible
+- Starts, suppression, treatment response out of scope
+
+:::
+::: {.column width="45%"}
+![](wetland.jpg){.slide-fig-sm}
+
+*Why Robust is needed next*
+:::
+:::::
+
+# Robust
+
+## LANDIS-II + SyncroSim
+
+```{=html}
+<svg class="approach-flow" viewBox="0 0 1480 280" width="100%" role="img" aria-label="LANDIS-II feeding SyncroSim scenarios">
+  <defs>
+    <marker id="arr4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2f5d50"/>
+    </marker>
+  </defs>
+
+  <rect x="40" y="30" width="420" height="220" fill="#f4f7f5" stroke="#2f5d50" stroke-width="3"/>
+  <text x="250" y="90" text-anchor="middle" fill="#2f5d50" font-size="30" font-weight="600">LANDIS-II</text>
+  <text x="250" y="140" text-anchor="middle" fill="#26332e" font-size="20">Forest change under climate</text>
+  <text x="250" y="175" text-anchor="middle" fill="#26332e" font-size="18">insects · wind · fire · succession</text>
+  <text x="250" y="215" text-anchor="middle" fill="#6b756f" font-size="18">N Wisconsin · western UP</text>
+
+  <line x1="460" y1="140" x2="560" y2="140" stroke="#2f5d50" stroke-width="3" marker-end="url(#arr4)"/>
+  <text x="510" y="120" text-anchor="middle" fill="#6b756f" font-size="16">species mix</text>
+  <text x="510" y="168" text-anchor="middle" fill="#6b756f" font-size="16">dead wood · rates</text>
+
+  <rect x="562" y="30" width="420" height="220" fill="#f4f7f5" stroke="#2f5d50" stroke-width="3"/>
+  <text x="772" y="90" text-anchor="middle" fill="#2f5d50" font-size="30" font-weight="600">SyncroSim</text>
+  <text x="772" y="140" text-anchor="middle" fill="#26332e" font-size="20">Treat vs leave scenarios</text>
+  <text x="772" y="175" text-anchor="middle" fill="#26332e" font-size="18">thin · Rx fire · defer · salvage</text>
+  <text x="772" y="215" text-anchor="middle" fill="#6b756f" font-size="18">partner-ready libraries</text>
+
+  <line x1="982" y1="140" x2="1082" y2="140" stroke="#2f5d50" stroke-width="3" marker-end="url(#arr4)"/>
+
+  <rect x="1084" y="30" width="360" height="220" fill="#2f5d50" stroke="#2f5d50" stroke-width="3"/>
+  <text x="1264" y="100" text-anchor="middle" fill="#ffffff" font-size="28" font-weight="600">Check Rapid</text>
+  <text x="1264" y="145" text-anchor="middle" fill="#d7e4de" font-size="18">Does 20-yr magnitude</text>
+  <text x="1264" y="180" text-anchor="middle" fill="#d7e4de" font-size="18">still point right</text>
+  <text x="1264" y="215" text-anchor="middle" fill="#d7e4de" font-size="18">at mid-century?</text>
+</svg>
+```
+
+**Order:** Rapid (region-wide) → LANDIS mid-century check → SyncroSim only if partners need scenarios. Split the jobs — not two parallel full forest models.
+
+# Asks
+
+## Funder and university partners
+
+::::: columns
+::: {.column width="48%"}
+
+**Funder**
+
+- Support **Rapid** companion map through mid-2026
+- Keep **Robust** as the university case-study track
+- FAA stays the decision frame; climate sits beside it
+
+:::
+::: {.column width="48%"}
+
+**University partners**
+
+- Co-select MACA variables and broad zones
+- Tie fire weather to actual starts
+- LANDIS outputs → exposure change
+- Decide if SyncroSim libraries are needed
+
+:::
+:::::
+
+## Discussion
+
+::::: columns
+::: {.column width="52%"}
+
+**What we have now**
+
+- Working FAA + dashboard
+- Clear Rapid / Robust path
+- Partner roles sketched
+
+**Open floor**
+
+:::
+::: {.column width="48%"}
+![](mi_fna_2008.png){.slide-fig}
+
+*Lineage: 2008 MI Fire Needs Assessment*
+:::
+:::::

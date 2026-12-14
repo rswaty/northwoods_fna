@@ -55,5 +55,6 @@ esriMap*/
 /.quarto/
 /dashboard/.quarto/
 /dashboard/
+presentations/.quarto/
 
 **/*.quarto_ipynb
