@@ -22,9 +22,9 @@ format:
 ::: {.column width="48%"}
 
 1. **Fire Action Assessment** — what to do where
-2. **Rapid** climate approach — mid-2026 companion map
-3. **Robust** climate approach — LANDIS-II + SyncroSim
-4. **Asks** — funder & university partners
+2. **Rapid** climate approach — explore possible magnitude of change, and where it could be worst
+3. **Robust** climate approach — LANDIS-II + SyncroSim.  Model specifics of change then explore strategies
+4. **Asks** — of collaborators
 
 :::
 ::: {.column width="52%"}
@@ -32,18 +32,32 @@ format:
 :::
 :::::
 
-# Fire Action Assessment
+# Fire Action Assessment-Mapping What To Do Where
 
 ## Why it matters
 
 ::::: columns
 ::: {.column width="48%"}
 
-- Historically ~**1.2M** acres burned / year
+- Historically ~**1.2M** acres burned / year.  Mostly low-severity.  
 - Recently ~**15k** acres / year (Duck Lake ~21k in 2012)
 - Exposure is concentrated — capacity is not
 
-*LANDFIRE + Short fire occurrence*
+*from LANDFIRE + Karen Short's Fire Occurrence Database*
+
+<br>
+
+**Related work**
+
+- McGowan-Stinski et al., 2008
+  - Biodiversity focused assessment of fire needs
+  - Limited to TNC Conservation Portfolio Areas
+  - Pioneering at the time; solid decision trees, simple GIS
+
+- Cohen et al., 2021 and Lincoln et al., 2024
+  - Robust GIS driven analysis of fire needs on MI State Lands
+  - Focused on ecological values
+  - Repeatable (in theory) on all lands with difficulty due to required data inputs
 
 :::
 ::: {.column width="52%"}
@@ -56,12 +70,21 @@ format:
 ::::: columns
 ::: {.column width="40%"}
 
+Using methods developed by [Dr. Jen Beverly](https://www.linkedin.com/in/jen-beverly/) we calculated Wildfire Exposure Risk (WFE) with two basic inputs:
+
+1. LANDFIRE Existing Vegetation Type data
+2. Estimates of potential ember transmission 
+
+Then we calculated a focal statistic to "average" risk so that isolated pixels do not drive the patterns.  
+
+**High WFE areas are spread across the region with hotspots in:** 
+
 - NE Minnesota
 - N-central Wisconsin
 - E Upper Peninsula
 - N-central Lower Peninsula
 
-*Wildfire Exposure (WFE) · LANDFIRE EVT*
+**~4.7M acres are in High/Very High categories**
 
 :::
 ::: {.column width="60%"}
@@ -69,15 +92,18 @@ format:
 :::
 :::::
 
-## Goals
+## Goals of the Fire Action Assessment
 
 ::::: columns
 ::: {.column width="52%"}
 
-- Actions, not only heat maps
-- People **and** ecosystems in one frame
-- **Goldilocks** short list — top 5 / 10 / 15%
-- Rules visible, tweakable, repeatable
+- Suggest actions, not only heat maps of risk or "bad" 
+- Include people in the methods and outputs.  Additionally create outputs that *invite* people to participate.
+- Prioritize with a **Goldilocks** short list of hexagons top 5 / 10 / 15%.
+- Rules are visible, tweakable, repeatable; process developed with free and easily available data. 
+- Set the stage for conversations and looking forward.
+
+<br>
 
 *Duck Lake Fire — heterogeneous effects; ~21k acres*
 
