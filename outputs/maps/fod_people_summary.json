@@ -1,0 +1,23 @@
+{
+  "n_fires": 88424,
+  "pct_human": 95.25128924273952,
+  "pct_natural": 3.0738261105582194,
+  "pct_recreation_ceremony": 5.419343164751651,
+  "pct_debris_open_burning": 29.978286438071112,
+  "roads": {
+    "pct_within_100m": 8.373292318827467,
+    "pct_within_500m": 23.871347145571338,
+    "pct_within_1km": 35.68148918845562,
+    "pct_within_2km": 50.189993666877776,
+    "median_dist_m": 1979.972064599265,
+    "mean_dist_m": 3803.3857471450715
+  },
+  "campgrounds": {
+    "n_camp_sites": 5410,
+    "pct_within_500m": 1.2462679815434723,
+    "pct_within_1km": 2.9901384239572963,
+    "pct_within_2km": 8.081516330408034,
+    "median_dist_m": 8148.760200994409
+  },
+  "notes": "Rapid screen only. Primary/secondary roads omit many local/forest roads. OSM camp sites are incomplete. Cause codes include large Missing/undetermined share."
+}

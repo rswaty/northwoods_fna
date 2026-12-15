@@ -149,6 +149,10 @@
   max-height: 480px;
 }
 
+.reveal img.slide-fig-mid {
+  max-height: 560px;
+}
+
 .reveal img.slide-fig-wide {
   max-height: 720px;
 }

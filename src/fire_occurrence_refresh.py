@@ -25,6 +25,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+import matplotlib.ticker as mticker  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 from matplotlib.patches import Patch  # noqa: E402
@@ -40,6 +41,22 @@ GREEN = "#2f5d50"
 ORANGE = "#e07a2f"
 BLUE = "#4a90c2"
 PURPLE = "#5d4d73"
+TICK_SIZE = 16
+LABEL_SIZE = 18
+TITLE_SIZE = 18
+
+
+def comma_formatter(x, _pos=None) -> str:
+    """Format axis ticks with thousands separators."""
+    if abs(x - round(x)) < 1e-9:
+        return f"{int(round(x)):,}"
+    return f"{x:,.1f}"
+
+
+def style_numeric_axis(ax, axis: str = "y", size: int = TICK_SIZE) -> None:
+    which = ax.yaxis if axis == "y" else ax.xaxis
+    which.set_major_formatter(mticker.FuncFormatter(comma_formatter))
+    ax.tick_params(axis=axis, labelsize=size)
 
 
 def load_clipped() -> gpd.GeoDataFrame:
@@ -139,17 +156,20 @@ def fig_annual(gdf: gpd.GeoDataFrame) -> Path:
     )
     fig, ax1 = plt.subplots(figsize=(12, 7), dpi=200)
     ax1.bar(annual.FIRE_YEAR, annual.n_fires, color=BLUE, width=0.8, label="Fire count")
-    ax1.set_ylabel("Number of fires", color=BLUE)
-    ax1.tick_params(axis="y", labelcolor=BLUE)
+    ax1.set_ylabel("Number of fires", color=BLUE, fontsize=LABEL_SIZE)
+    ax1.tick_params(axis="y", labelcolor=BLUE, labelsize=TICK_SIZE)
+    ax1.tick_params(axis="x", labelsize=TICK_SIZE)
+    style_numeric_axis(ax1, "y")
     ax2 = ax1.twinx()
     ax2.plot(annual.FIRE_YEAR, annual.acres, color=ORANGE, linewidth=2.2, label="Acres burned")
-    ax2.set_ylabel("Acres burned", color=ORANGE)
-    ax2.tick_params(axis="y", labelcolor=ORANGE)
+    ax2.set_ylabel("Acres burned", color=ORANGE, fontsize=LABEL_SIZE)
+    ax2.tick_params(axis="y", labelcolor=ORANGE, labelsize=TICK_SIZE)
+    style_numeric_axis(ax2, "y")
     ax1.set_xlim(annual.FIRE_YEAR.min() - 0.5, annual.FIRE_YEAR.max() + 0.5)
     ax1.set_title(
         "Northwoods fire count and acres burned (1992–2024)",
         loc="left",
-        fontsize=14,
+        fontsize=TITLE_SIZE,
         color=GREEN,
     )
     ax1.text(
@@ -157,7 +177,7 @@ def fig_annual(gdf: gpd.GeoDataFrame) -> Path:
         -0.12,
         "Short FOD 7th ed · AOI + 10 km buffer · bars = starts, line = acres",
         transform=ax1.transAxes,
-        fontsize=9,
+        fontsize=11,
         color="#555555",
     )
     ax1.spines["top"].set_visible(False)
@@ -173,16 +193,18 @@ def _heatmap(pivot: pd.DataFrame, title: str, cbar_label: str, cmap: str, path: 
     fig.subplots_adjust(left=0.10, right=0.92, top=0.90, bottom=0.10)
     im = ax.imshow(pivot.values, aspect="auto", cmap=cmap, origin="lower")
     ax.set_xticks(range(12))
-    ax.set_xticklabels(list("JFMAMJJASOND"))
+    ax.set_xticklabels(list("JFMAMJJASOND"), fontsize=TICK_SIZE)
     years = pivot.index.to_list()
     step = 2 if len(years) > 20 else 1
     yticks = list(range(0, len(years), step))
     ax.set_yticks(yticks)
-    ax.set_yticklabels([years[i] for i in yticks])
-    ax.set_title(title, loc="left", fontsize=14, color=GREEN)
+    ax.set_yticklabels([years[i] for i in yticks], fontsize=TICK_SIZE)
+    ax.set_title(title, loc="left", fontsize=TITLE_SIZE, color=GREEN)
     cbar = fig.colorbar(im, ax=ax, fraction=0.03, pad=0.02)
-    cbar.set_label(cbar_label)
-    ax.set_xlabel("Month")
+    cbar.set_label(cbar_label, fontsize=LABEL_SIZE)
+    cbar.ax.tick_params(labelsize=TICK_SIZE)
+    cbar.ax.yaxis.set_major_formatter(mticker.FuncFormatter(comma_formatter))
+    ax.set_xlabel("Month", fontsize=LABEL_SIZE)
     fig.savefig(path, bbox_inches="tight")
     plt.close(fig)
 
@@ -241,16 +263,27 @@ def fig_size_classes(gdf: gpd.GeoDataFrame) -> Path:
         ax.bar(x, vals, bottom=bottom, color=color, width=0.7, label=col, edgecolor="white")
         bottom += vals
     ax.set_xticks(x)
-    ax.set_xticklabels([f"{int(d)}s" if d < 2020 else "2020–24" for d in pivot.index])
-    ax.set_ylabel("% of acres burned")
+    ax.set_xticklabels(
+        [f"{int(d)}s" if d < 2020 else "2020–24" for d in pivot.index],
+        fontsize=TICK_SIZE,
+    )
+    ax.set_ylabel("% of acres burned", fontsize=LABEL_SIZE)
+    ax.tick_params(axis="y", labelsize=TICK_SIZE)
+    style_numeric_axis(ax, "y")
     ax.set_ylim(0, 100)
     ax.set_title(
         "Share of burned acres by fire-size class",
         loc="left",
-        fontsize=14,
+        fontsize=TITLE_SIZE,
         color=GREEN,
     )
-    ax.legend(frameon=False, ncol=4, loc="upper center", bbox_to_anchor=(0.5, -0.08))
+    ax.legend(
+        frameon=False,
+        ncol=4,
+        loc="upper center",
+        bbox_to_anchor=(0.5, -0.08),
+        fontsize=TICK_SIZE,
+    )
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
     path = MAP_DIR / "fod_size_classes_decade.png"
@@ -273,11 +306,11 @@ def fig_starts_map(gdf: gpd.GeoDataFrame) -> Path:
     ax.set_title(
         "Fire starts in the Northwoods AOI (+10 km), 1992–2024",
         loc="left",
-        fontsize=14,
+        fontsize=TITLE_SIZE,
         color=GREEN,
     )
     handles = [Patch(color=c, label=k) for k, c in color_map.items()]
-    ax.legend(handles=handles, loc="lower left", frameon=True, fontsize=11)
+    ax.legend(handles=handles, loc="lower left", frameon=True, fontsize=TICK_SIZE)
     path = MAP_DIR / "fod_starts_map.png"
     fig.savefig(path, bbox_inches="tight", pad_inches=0.2)
     plt.close(fig)
@@ -320,14 +353,20 @@ def fig_ridgeline(gdf: gpd.GeoDataFrame) -> Path:
     month_breaks = [1, 32, 60, 91, 121, 152, 182, 213, 244, 274, 305, 335]
     ax.set_xticks(month_breaks)
     ax.set_xticklabels(
-        ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+        ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+        fontsize=TICK_SIZE,
     )
     # Label every other year to reduce clutter on the wide layout
     yticks = [(i + 1) * gap for i in range(len(years))]
     ax.set_yticks(yticks[::2])
-    ax.set_yticklabels(years[::2])
+    ax.set_yticklabels(years[::2], fontsize=TICK_SIZE)
     ax.set_xlim(1, 365)
-    ax.set_title("Fire starts by day of year (Northwoods)", loc="left", fontsize=15, color=GREEN)
+    ax.set_title(
+        "Fire starts by day of year (Northwoods)",
+        loc="left",
+        fontsize=TITLE_SIZE,
+        color=GREEN,
+    )
     ax.grid(axis="x", color="#dddddd", linewidth=0.5)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)

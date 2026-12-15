@@ -209,20 +209,22 @@ Fuel Disturbance (fuel-add) does not change the action; it raises Goldilocks urg
 :::
 :::::
 
-## Recent fire activity (1992–2024)
+## Looking Forward
 
 ::::: columns
-::: {.column width="36%"}
+::: {.column width="42%"}
 
-- Bars = fire **starts**
-- Line = **acres** burned
-- Starts are common; acres spike in a few years
-
-*Short FOD 7th ed · AOI + 10 km*
+- FAA xplores **what to do where** on today's fuels and people
+- Next: what fire has **actually done** since 1992 — starts, acres, season, size — so climate work has a clear baseline
+- Then: **Rapid** and **Robust** strategies for assessing how that picture may shift, and what to do about it
 
 :::
-::: {.column width="64%"}
-![](fod_annual_count_acres.png){.slide-fig}
+::: {.column width="58%"}
+![](kerr_fwi_trend_1989_2100.png){.slide-fig}
+
+::: {style="text-align:center"}
+*Fire Weather Index trend per decade (1989–2100) · Kerr et al. 2018*
+:::
 :::
 :::::
 
@@ -245,43 +247,77 @@ Fuel Disturbance (fuel-add) does not change the action; it raises Goldilocks urg
 :::
 :::::
 
-Rapid asks: **how does this envelope shift under climate?**
+- Mean ~**2,700** starts / year · ~**30,000** acres / year (1992–2024)
+- Yearly acres: ~**2,400** min · ~**123,000** max (2007)
+- Starts are common; acres spike in a few years
+- Rapid asks: **how does this envelope shift under climate?**
+
+*Short FOD 7th ed · AOI + 10 km*
 
 ## Size classes and where starts are
 
 ::::: columns
-::: {.column width="48%"}
+::: {.column width="36%"}
 
 - Most fires are **&lt;10 acres**
 - Large fires (&gt;1,000 ac) still drive much of the acreage in some decades
 - Human-caused starts dominate the map
 
-![](fod_size_classes_decade.png){.slide-fig}
+<br>
+
+**Fire Managers are noting increase in autumn fires, 'flash droughts' that dry maple litter and are generally getting very nervous. October 2026, fires in Marquette County, MI required fire fighters from the Dakotas. **
 
 :::
-::: {.column width="52%"}
+::: {.column width="64%"}
 ![](fod_starts_map.png){.slide-fig}
 :::
 :::::
 
-## Day-of-year pattern
+## Starts and people — rapid screen
 
 ::::: columns
-::: {.column width="28%"}
+::: {.column width="40%"}
 
-- Ridgeline of daily starts by year
-- April peak is the working baseline
-- Fall pulse is smaller but real
+- **Methods (quick):** Short FOD starts → nearest TIGER primary/secondary road (MI/MN/WI) and nearest OSM `tourism=camp_site`; NWCG general-cause breakdown
+- **~95%** of starts are coded human; natural ~**3%**
+- Top coded cause: **debris / open burning** (~30%)
+- Recreation / ceremony only ~**5%** of starts
+- OSM campgrounds: **not** a strong spatial hit — median ~**8 km**; ~**3%** of starts within 1 km
+- ~**24%** of starts are within 500 m of a **primary/secondary** road (median ~2 km). Local and forest roads were not included, so true roadside proximity is higher.
+
+*Short FOD 7th ed · TIGER 2024 prisec · OSM camps*
 
 :::
-::: {.column width="72%"}
-![](ridgeline.png){.slide-fig-wide}
+::: {.column width="60%"}
+![](fod_people_causes.png){.slide-fig}
+:::
+:::::
+
+## What recent fire means for climate work
+
+::::: columns
+::: {.column width="48%"}
+
+- **Baseline is people-driven:** ~95% of starts are human; debris burning leads; recreation/camps are not the main spatial story
+- **Acres are spiky, not steady:** mean ~30k ac/yr, but years range ~2.4k–123k 
+- **Season matters:** starts peak in spring; acres often follow a different calendar — managers also flag autumn drying and “flash drought”
+- **Climate raises the stakes on that baseline:** fire-weather indices trend up across the region (Kerr et al. 2018)
+- **So the next ask is not “will there be fire?”** — it is how the start/acre envelope may shift and how to act with this new information. 
+:::
+::: {.column width="52%"}
+![](kerr_fwi_trend_1989_2100.png){.slide-fig}
+
+::: {style="text-align:center"}
+*FWI trend per decade (1989–2100) · Kerr et al. 2018*
+:::
 :::
 :::::
 
 # Climate approaches
 
-## Rapid and Robust
+## Rapid and Robust summaries
+
+*Demo overview — we dig into methods and products on upcoming slides.*
 
 ```{=html}
 <svg class="approach-flow tall" viewBox="0 0 1480 400" width="100%" role="img" aria-label="Rapid versus Robust climate approaches">
@@ -294,12 +330,14 @@ Rapid asks: **how does this envelope shift under climate?**
   <rect x="20" y="20" width="700" height="360" fill="#f4f7f5" stroke="#2f5d50" stroke-width="3"/>
   <rect x="20" y="20" width="700" height="64" fill="#2f5d50"/>
   <text x="370" y="62" text-anchor="middle" fill="#ffffff" font-size="34" font-weight="600">Rapid</text>
-  <text x="50" y="120" fill="#26332e" font-size="24" font-weight="600">Through mid-2026 · Northwoods-wide</text>
-  <text x="50" y="170" fill="#26332e" font-size="22">• MACA fire-weather envelope (low / mean / high)</text>
-  <text x="50" y="210" fill="#26332e" font-size="22">• Fuel-add from insects, disease, wind</text>
-  <text x="50" y="250" fill="#26332e" font-size="22">• Companion change map at 5 · 10 · 20 years</text>
-  <text x="50" y="290" fill="#26332e" font-size="22">• Actions stay as assigned today</text>
-  <text x="50" y="340" fill="#6b756f" font-size="20">Speed + magnitude · broad zones</text>
+  <text x="50" y="112" fill="#26332e" font-size="22" font-weight="600">Through mid-2026 · Northwoods-wide</text>
+  <text x="50" y="152" fill="#26332e" font-size="18">• Multivariate Adaptive Constructed Analogs (MACA)</text>
+  <text x="68" y="178" fill="#26332e" font-size="18">fire-weather envelope (low / mean / high)</text>
+  <text x="50" y="214" fill="#26332e" font-size="18">• Fuel-add from insects, disease, wind</text>
+  <text x="50" y="250" fill="#26332e" font-size="18">• Risk Surface map: where today’s exposure may</text>
+  <text x="68" y="276" fill="#26332e" font-size="18">intensify at 5 · 10 · 20 years (Stable / Emerging /</text>
+  <text x="68" y="302" fill="#26332e" font-size="18">Intensifying) — actions stay as assigned today</text>
+
 
   <rect x="760" y="20" width="700" height="360" fill="#f4f7f5" stroke="#2f5d50" stroke-width="3"/>
   <rect x="760" y="20" width="700" height="64" fill="#1e3d34"/>
@@ -309,7 +347,7 @@ Rapid asks: **how does this envelope shift under climate?**
   <text x="790" y="210" fill="#26332e" font-size="22">• SyncroSim: treat vs leave scenarios</text>
   <text x="790" y="250" fill="#26332e" font-size="22">• Interactions, host cycles, new fuels</text>
   <text x="790" y="290" fill="#26332e" font-size="22">• WI + western UP (Garrett's domain)</text>
-  <text x="790" y="340" fill="#6b756f" font-size="20">Process + partner scenarios</text>
+
 </svg>
 ```
 
@@ -318,131 +356,161 @@ Rapid asks: **how does this envelope shift under climate?**
 ## Pipeline and products
 
 ```{=html}
-<svg class="approach-flow" viewBox="0 0 1480 240" width="100%" role="img" aria-label="Rapid climate pipeline">
+<svg class="approach-flow" viewBox="0 0 1480 220" width="100%" role="img" aria-label="Rapid climate pipeline">
   <defs>
     <marker id="arr3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
       <path d="M 0 1 L 9 5 L 0 9 z" fill="#2f5d50"/>
     </marker>
   </defs>
 
-  <rect x="10" y="40" width="280" height="150" fill="#f4f7f5" stroke="#2f5d50" stroke-width="2.5"/>
-  <text x="150" y="95" text-anchor="middle" fill="#2f5d50" font-size="24" font-weight="600">MACA weather</text>
-  <text x="150" y="135" text-anchor="middle" fill="#26332e" font-size="18">High fire-weather days</text>
-  <text x="150" y="165" text-anchor="middle" fill="#6b756f" font-size="17">low · mean · high</text>
+  <rect x="10" y="30" width="280" height="140" fill="#f4f7f5" stroke="#2f5d50" stroke-width="2.5"/>
+  <text x="150" y="80" text-anchor="middle" fill="#2f5d50" font-size="22" font-weight="600">MACA weather</text>
+  <text x="150" y="115" text-anchor="middle" fill="#26332e" font-size="16">High fire-weather days</text>
+  <text x="150" y="142" text-anchor="middle" fill="#6b756f" font-size="15">low · mean · high</text>
 
-  <line x1="290" y1="115" x2="350" y2="115" stroke="#2f5d50" stroke-width="2.5" marker-end="url(#arr3)"/>
+  <line x1="290" y1="100" x2="350" y2="100" stroke="#2f5d50" stroke-width="2.5" marker-end="url(#arr3)"/>
 
-  <rect x="352" y="40" width="280" height="150" fill="#f4f7f5" stroke="#2f5d50" stroke-width="2.5"/>
-  <text x="492" y="95" text-anchor="middle" fill="#2f5d50" font-size="24" font-weight="600">Fuel already added</text>
-  <text x="492" y="135" text-anchor="middle" fill="#26332e" font-size="18">DNR surveys + LANDFIRE</text>
-  <text x="492" y="165" text-anchor="middle" fill="#6b756f" font-size="17">budworm · moth · wind</text>
+  <rect x="352" y="30" width="280" height="140" fill="#f4f7f5" stroke="#2f5d50" stroke-width="2.5"/>
+  <text x="492" y="80" text-anchor="middle" fill="#2f5d50" font-size="22" font-weight="600">Fuel already added</text>
+  <text x="492" y="115" text-anchor="middle" fill="#26332e" font-size="16">DNR surveys + LANDFIRE</text>
+  <text x="492" y="142" text-anchor="middle" fill="#6b756f" font-size="15">budworm · moth · wind</text>
 
-  <line x1="632" y1="115" x2="692" y2="115" stroke="#2f5d50" stroke-width="2.5" marker-end="url(#arr3)"/>
+  <line x1="632" y1="100" x2="692" y2="100" stroke="#2f5d50" stroke-width="2.5" marker-end="url(#arr3)"/>
 
-  <rect x="694" y="40" width="280" height="150" fill="#f4f7f5" stroke="#2f5d50" stroke-width="2.5"/>
-  <text x="834" y="95" text-anchor="middle" fill="#2f5d50" font-size="24" font-weight="600">Simple multipliers</text>
-  <text x="834" y="135" text-anchor="middle" fill="#26332e" font-size="18">Host · years since death</text>
-  <text x="834" y="165" text-anchor="middle" fill="#6b756f" font-size="17">editable · reviewer sign-off</text>
+  <rect x="694" y="30" width="280" height="140" fill="#f4f7f5" stroke="#2f5d50" stroke-width="2.5"/>
+  <text x="834" y="80" text-anchor="middle" fill="#2f5d50" font-size="22" font-weight="600">Simple multipliers</text>
+  <text x="834" y="115" text-anchor="middle" fill="#26332e" font-size="16">Host · years since death</text>
+  <text x="834" y="142" text-anchor="middle" fill="#6b756f" font-size="15">editable · reviewer sign-off</text>
 
-  <line x1="974" y1="115" x2="1034" y2="115" stroke="#2f5d50" stroke-width="2.5" marker-end="url(#arr3)"/>
+  <line x1="974" y1="100" x2="1034" y2="100" stroke="#2f5d50" stroke-width="2.5" marker-end="url(#arr3)"/>
 
-  <rect x="1036" y="40" width="420" height="150" fill="#2f5d50" stroke="#2f5d50" stroke-width="2.5"/>
-  <text x="1246" y="90" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="600">Companion change map</text>
-  <text x="1246" y="130" text-anchor="middle" fill="#d7e4de" font-size="18">Stable · Emerging · Intensifying</text>
-  <text x="1246" y="162" text-anchor="middle" fill="#d7e4de" font-size="18">Acres at High / VH · 5 / 10 / 20 yr</text>
+  <rect x="1036" y="30" width="420" height="140" fill="#2f5d50" stroke="#2f5d50" stroke-width="2.5"/>
+  <text x="1246" y="75" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="600">Risk Surface map</text>
+  <text x="1246" y="110" text-anchor="middle" fill="#d7e4de" font-size="16">Stable · Emerging · Intensifying</text>
+  <text x="1246" y="140" text-anchor="middle" fill="#d7e4de" font-size="16">Δ High / VH acres · 5 / 10 / 20 yr</text>
 </svg>
 ```
 
-- Companion map + today's exposure toggle · assumption table · practitioner gut-check
-- Today's FAA actions stay — climate is a reason to look closer
-- Wetlands: dry-fall flag only; still **assess locally**
+**How the WFE map changes**
 
-## Limitations (honest)
+- Start with **today’s** exposure score on each hex
+- Where trees have died (budworm, moth, wind…), turn that patch **a bit hotter** for a while — then blend it back into the hex average
+- Tiny example: hex is **56** today. Budworm hit **30%** of it. That patch runs ~**25%** hotter → hex climbs to about **61**
+- **60** is the High line. Crossing it = **Emerging**. Already High and climbing = **Intensifying**. Same class = **Stable**. What we *do* on the hex stays today’s FAA action
+
+**How we measure “how much”**
+
+- At **5 / 10 / 20** years: how many acres went Emerging or Intensifying? How many more acres sit in High / Very High?
+- Run a **low / middle / high** weather story so partners see a range, not one scary number
+- Map + toggle back to today’s WFE · show the assumptions · ask practitioners if it feels right
+
+## Limitations
 
 ::::: columns
 ::: {.column width="55%"}
 
-- No interactions (drought × dead stand × harvest)
-- Straight-line disturbance ignores host boom / bust
-- Multipliers are guesses until signed off
-- Keeps **today's** vegetation types
-- Broad weather zones — not a local forecast
-- Understory balsam mostly invisible
-- Starts, suppression, treatment response out of scope
+- Weather and dead fuel are separate dials — no drought × dead stand × harvest mash-up
+- “Keep adding insects every year” misses boom / bust when the host trees run out
+- Hotter-patch factors are **guesses** until a reviewer signs off
+- Still today’s forest types — Rapid can say “burns more often,” not “fir becomes oak”
+- Broad weather zones, not a town-by-town forecast
+- Understory balsam (ladder fuel) is mostly invisible on the map
+- Starts, suppression, and treatments are out of scope — more dangerous days ≠ automatic acres near homes
 
 :::
 ::: {.column width="45%"}
 ![](wetland.jpg){.slide-fig-sm}
 
-*Why Robust is needed next*
+*These gaps are why Robust is next*
 :::
 :::::
 
 # Robust
 
-## LANDIS-II + SyncroSim
+## LANDIS-II and SyncroSim
 
-```{=html}
-<svg class="approach-flow" viewBox="0 0 1480 280" width="100%" role="img" aria-label="LANDIS-II feeding SyncroSim scenarios">
-  <defs>
-    <marker id="arr4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-      <path d="M 0 1 L 9 5 L 0 9 z" fill="#2f5d50"/>
-    </marker>
-  </defs>
+*One conceptual map for how we might proceed — not a locked workplan.*
 
-  <rect x="40" y="30" width="420" height="220" fill="#f4f7f5" stroke="#2f5d50" stroke-width="3"/>
-  <text x="250" y="90" text-anchor="middle" fill="#2f5d50" font-size="30" font-weight="600">LANDIS-II</text>
-  <text x="250" y="140" text-anchor="middle" fill="#26332e" font-size="20">Forest change under climate</text>
-  <text x="250" y="175" text-anchor="middle" fill="#26332e" font-size="18">insects · wind · fire · succession</text>
-  <text x="250" y="215" text-anchor="middle" fill="#6b756f" font-size="18">N Wisconsin · western UP</text>
+Two tools, one story:
 
-  <line x1="460" y1="140" x2="560" y2="140" stroke="#2f5d50" stroke-width="3" marker-end="url(#arr4)"/>
-  <text x="510" y="120" text-anchor="middle" fill="#6b756f" font-size="16">species mix</text>
-  <text x="510" y="168" text-anchor="middle" fill="#6b756f" font-size="16">dead wood · rates</text>
+- **LANDIS-II** — a landscape forest model. It grows and replaces stands over decades under climate, insects, wind, and fire, and maps **who is in the canopy when**. Best as a **deep demo** on northern Wisconsin + western UP (with Garrett Knowlton).  Input and expertise heavy. 
+- **SyncroSim (ST-Sim)** — a state-and-transition scenario tool. It moves land through **cover classes** with probabilities, and lets partners stack **management** (thin, Rx fire, defer, salvage) to compare pathways — built for **broad, participatory** runs.  Fast and understandable.  
 
-  <rect x="562" y="30" width="420" height="220" fill="#f4f7f5" stroke="#2f5d50" stroke-width="3"/>
-  <text x="772" y="90" text-anchor="middle" fill="#2f5d50" font-size="30" font-weight="600">SyncroSim</text>
-  <text x="772" y="140" text-anchor="middle" fill="#26332e" font-size="20">Treat vs leave scenarios</text>
-  <text x="772" y="175" text-anchor="middle" fill="#26332e" font-size="18">thin · Rx fire · defer · salvage</text>
-  <text x="772" y="215" text-anchor="middle" fill="#6b756f" font-size="18">partner-ready libraries</text>
 
-  <line x1="982" y1="140" x2="1082" y2="140" stroke="#2f5d50" stroke-width="3" marker-end="url(#arr4)"/>
+- **Link:** LANDIS runs from demos supplies **rates and class changes** that **parameterize** SyncroSim — workshop(s) runs stay credible without reopening LANDIS.
 
-  <rect x="1084" y="30" width="360" height="220" fill="#2f5d50" stroke="#2f5d50" stroke-width="3"/>
-  <text x="1264" y="100" text-anchor="middle" fill="#ffffff" font-size="28" font-weight="600">Check Rapid</text>
-  <text x="1264" y="145" text-anchor="middle" fill="#d7e4de" font-size="18">Does 20-yr magnitude</text>
-  <text x="1264" y="180" text-anchor="middle" fill="#d7e4de" font-size="18">still point right</text>
-  <text x="1264" y="215" text-anchor="middle" fill="#d7e4de" font-size="18">at mid-century?</text>
-</svg>
-```
+FAA stays the near-term decision frame. This stack asks how the forests may change, and which treatments started soon could help avoid futures we do not want.
 
-**Order:** Rapid (region-wide) → LANDIS mid-century check → SyncroSim only if partners need scenarios. Split the jobs — not two parallel full forest models.
-
-# Asks
-
-## Funder and university partners
+## LANDIS demo — western UP (draft)
 
 ::::: columns
-::: {.column width="50%"}
+::: {.column width="38%"}
 
-**Funder**
+- **Draft** LANDIS-II output for a western Upper Peninsula landscape
+- Compares **historical** vs **hot-dry** climate: total fires (accidental + lightning) over an 80-year run
+- Illustrates the kind of deep demo that can later help **parameterize** SyncroSim
 
-- Support **Rapid** companion map through mid-2026
-- Keep **Robust** as the university case-study track
-- FAA stays the decision frame; climate sits beside it
+*Draft analysis · western UP · Garrett Knowlton*
 
 :::
-::: {.column width="50%"}
+::: {.column width="62%"}
+![](garrett_west_up_fires_draft.png){.slide-fig}
 
-**University partners**
+::: {style="text-align:center"}
+*Draft · Garrett Knowlton · western UP*
+:::
+:::
+:::::
 
-- Co-select MACA variables and broad zones
-- Tie fire weather to actual starts
-- LANDIS outputs → exposure change
-- Decide if SyncroSim libraries are needed
+## LANDIS-II and SyncroSim — different jobs
+
+::::: columns
+::: {.column width="48%"}
+
+**LANDIS-II** — *deep, on demo landscapes*
+
+- How the forest changes under climate, insects, wind, fire
+- Northern Wisconsin + western UP (Garrett)
+- Learns **rates and class changes** in detail
+- Job: get the story right on a few places
+
+:::
+::: {.column width="52%"}
+
+**SyncroSim** — *broad, participatory*
+
+- Treat vs leave pathways partners can flip together
+- Thin · Rx fire · defer · salvage — with a range of outcomes
+- Workshop-friendly; no LANDIS reopen for every ask
+- Job: guidance people can explore and own
 
 :::
 :::::
+
+**Link:** use LANDIS on demo landscapes to **parameterize** SyncroSim — then SyncroSim carries a simpler version of that story into wider guidance.
+
+*Lucash et al. 2018 (*Ecosphere*): climate amplified tree death; insects, wind, and harvest still set most acres.*
+
+## From deep demos → choices starting now
+
+*Same conceptual map — partners can reshape it.*
+
+**How the pieces fit**
+
+1. **LANDIS** on a demo landscape → rates (who replaces whom, dead-wood windows, climate nudge)  
+2. Those rates **parameterize SyncroSim**  
+3. **SyncroSim** starts from today and tests treatments that begin **this decade**  
+4. Compare pathways on what partners care about (e.g. years of High/VH exposure near towns)
+
+**Why the time gap matters**
+
+- Mid-century alone cannot say what to do Monday  
+- SyncroSim is where “act soon” lives — using LANDIS-informed rates so near-term choices are tied to longer change  
+- If big treatments change the story a lot, re-check a demo landscape in LANDIS later
+
+**Budworm sketch:** LANDIS on a demo area shows host rundown and a dead-wood pulse. SyncroSim, parameterized from that, asks: salvage/thin near towns in the heavy years vs defer — which spends fewer years “hot”?
+
+
 
 ## Discussion
 
