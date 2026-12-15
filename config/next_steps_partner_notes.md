@@ -72,9 +72,9 @@ Do not force every operational layer into the FAA action cascade. Many belong as
 
 ## 3. Refresh [northwoods recent fires](https://rswaty.github.io/northwoods/recent.html)
 
-**Current page (as of check):** Internal draft. Short (2022) occurrences **1992–2020** clipped to Northwoods (+10 km). Covers count/trends, seasonality (April peak), size distribution, spatial map with human vs natural cause. Mean ~2,550 fires/year in the AOI framing used there.
+**Current page:** Short (2026) FOD 7th ed **1992–2024** clipped to Northwoods (+10 km). Covers count/acres trends, seasonality (starts vs acres), size-class share by decade, spatial map with human vs natural cause. Mean ~2,680 fires/year and ~30k acres/year in the AOI framing used there.
 
-**Ask:** Add the **latest** data so the page is not stuck ending in 2020.
+**Ask (done for 2024 refresh):** Keep this page on the current Short edition; re-run `src/fire_occurrence_refresh.py` in `northwoods_fna` when a newer FOD lands.
 
 **Why it matters for FAA + partners**
 

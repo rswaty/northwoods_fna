@@ -38,11 +38,11 @@ WFE_CLASS = {"Very Low": 1, "Low": 1, "Moderate": 2, "High": 3, "Very High": 3}
 WFE_LABELS = {1: "Very Low / Low", 2: "Moderate", 3: "High / Very High"}
 BLDG_LABELS = {1: "Low third", 2: "Middle third", 3: "High third"}
 
-# Joshua Stevens 3×3: WFE runs grey → red, buildings grey → blue
+# 3×3: WFE runs grey → orange (x), buildings grey → blue (y)
 COLORS = {
-    "1-1": "#e8e8e8", "2-1": "#e4acac", "3-1": "#c85a5a",
-    "1-2": "#b0d5df", "2-2": "#ad9ea5", "3-2": "#985356",
-    "1-3": "#64acbe", "2-3": "#627f8c", "3-3": "#574249",
+    "1-1": "#e8e8e8", "2-1": "#f6c28b", "3-1": "#e07a2f",
+    "1-2": "#a8c8e0", "2-2": "#c4a078", "3-2": "#b0652e",
+    "1-3": "#4a90c2", "2-3": "#6e7f9a", "3-3": "#4a3540",
 }
 NODATA_COLOR = "#ffffff"
 
@@ -68,20 +68,25 @@ def class_label(key: str) -> str:
 
 def draw_png(gdf: gpd.GeoDataFrame, cuts: list[float], path: Path) -> None:
     plot = gdf.to_crs(5070)
-    fig, ax = plt.subplots(figsize=(12, 10), dpi=200)
+    # Landscape canvas so the figure matches other slide maps
+    fig, ax = plt.subplots(figsize=(14, 9), dpi=200)
+    fig.subplots_adjust(bottom=0.26, left=0.02, right=0.98, top=0.92)
     plot.plot(ax=ax, color=plot["BIVAR_COLOR"], edgecolor="none")
-    plot.dissolve().boundary.plot(ax=ax, color="#555555", linewidth=0.4)
+    plot.dissolve().boundary.plot(ax=ax, color="#555555", linewidth=0.45)
     ax.set_axis_off()
     ax.set_title(
         "Wildfire Exposure Risk × Building Density — Northwoods hexes",
-        fontsize=14,
+        fontsize=16,
         loc="left",
+        pad=10,
     )
 
-    leg = fig.add_axes([0.06, 0.08, 0.2, 0.2])
+    leg = fig.add_axes([0.06, 0.04, 0.28, 0.20])
     for key, color in COLORS.items():
         w, b = (int(x) for x in key.split("-"))
-        leg.add_patch(Rectangle((w - 1, b - 1), 1, 1, facecolor=color, edgecolor="white"))
+        leg.add_patch(
+            Rectangle((w - 1, b - 1), 1, 1, facecolor=color, edgecolor="white", linewidth=2)
+        )
     leg.set_xlim(0, 3)
     leg.set_ylim(0, 3)
     leg.set_aspect("equal")
@@ -89,8 +94,8 @@ def draw_png(gdf: gpd.GeoDataFrame, cuts: list[float], path: Path) -> None:
     leg.set_yticks([])
     for s in leg.spines.values():
         s.set_visible(False)
-    leg.set_xlabel("Wildfire Exposure Risk →", fontsize=9)
-    leg.set_ylabel("Building density →", fontsize=9)
+    leg.set_xlabel("Wildfire Exposure Risk →", fontsize=14, labelpad=8)
+    leg.set_ylabel("Building density →", fontsize=14, labelpad=8)
 
     counts = gdf["BIVAR_CLASS"].value_counts()
     note = (
@@ -98,8 +103,8 @@ def draw_png(gdf: gpd.GeoDataFrame, cuts: list[float], path: Path) -> None:
         f"Buildings (AOI thirds): ≤{cuts[0]:.2f} | ≤{cuts[1]:.2f} | >{cuts[1]:.2f}\n"
         f"High/VH WFE + high-third buildings (3-3): {int(counts.get('3-3', 0))} hexes"
     )
-    fig.text(0.29, 0.09, note, fontsize=8, va="bottom", color="#333333")
-    fig.savefig(path, bbox_inches="tight")
+    fig.text(0.40, 0.08, note, fontsize=13, va="bottom", color="#333333", linespacing=1.45)
+    fig.savefig(path, bbox_inches="tight", pad_inches=0.25)
     plt.close(fig)
 
 

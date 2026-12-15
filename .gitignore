@@ -57,4 +57,11 @@ esriMap*/
 /dashboard/
 presentations/.quarto/
 
+# Local clone of rswaty/northwoods (occurrence site); do not nest-commit
+_northwoods/
+
+# Bulky Short FOD download + clipped table (regenerate via src/fire_occurrence_refresh.py)
+data/raw/fod/
+data/processed/fod_northwoods_1992_2024.csv
+
 **/*.quarto_ipynb

@@ -39,11 +39,12 @@ format:
 ::::: columns
 ::: {.column width="48%"}
 
-- Historically ~**1.2M** acres burned / year.  Mostly low-severity.  
-- Recently ~**15k** acres / year (Duck Lake ~21k in 2012)
+- Historically ~**1.2M** acres burned / year (LANDFIRE). Mostly low-severity.
+- Short FOD **1992–2024** (AOI + 10 km): ~**88k** fires · mean ~**2,700**/yr · mean ~**30k** acres/yr
+- Recent decade closer to ~**14k** acres/yr; big years still spike (e.g. 2007, 2011–12)
 - Exposure is concentrated — capacity is not
 
-*from LANDFIRE + Karen Short's Fire Occurrence Database*
+*LANDFIRE MFRI + Short FOD 7th ed (2026)*
 
 <br>
 
@@ -172,32 +173,109 @@ Then we calculated a focal statistic to "average" risk so that isolated pixels d
 ## People × exposure
 
 ::::: columns
-::: {.column width="36%"}
+::: {.column width="34%"}
 
-**Presented here as an example-does not fold in all elements**
+**Example only — does not fold in all elements**
 
 - Building density × Wildfire Exposure Risk
-- Only a few hexes are both **high** when looking at the data in this way
-- Goldilocks starts here
+- Only a few hexes are both **high** this way
+- Goldilocks urgency starts here
 
 :::
-::: {.column width="64%"}
+::: {.column width="66%"}
 ![](../outputs/maps/bivariate_wfe_building.png){.slide-fig}
 :::
 :::::
 
-## Seasonality we already know
+## Then fold in the rest
 
 ::::: columns
-::: {.column width="40%"}
+::: {.column width="38%"}
 
-- Spring peak every year
-- Smaller fall pulse
-- Rapid asks: **how does this envelope shift?**
+**First-match cascade adds…**
+
+- **Plantations** (EVT) → protect — **25** hexes
+- **Peat / wetlands** (EVT) → assess locally — **466**
+- **People × exposure** → treat near communities — **60**
+- **High/VH WFE** (low buildings) → ecosystem — **~158**
+- **Pine / oak** in top 3 EVTs → ecosystem safety net — **~664** more
+- Else → defer — **5,522**
+
+Fuel Disturbance (fuel-add) does not change the action; it raises Goldilocks urgency.
 
 :::
-::: {.column width="60%"}
-![](ridgeline.png){.slide-fig}
+::: {.column width="62%"}
+![](../outputs/maps/action_classes.png){.slide-fig}
+:::
+:::::
+
+## Recent fire activity (1992–2024)
+
+::::: columns
+::: {.column width="36%"}
+
+- Bars = fire **starts**
+- Line = **acres** burned
+- Starts are common; acres spike in a few years
+
+*Short FOD 7th ed · AOI + 10 km*
+
+:::
+::: {.column width="64%"}
+![](fod_annual_count_acres.png){.slide-fig}
+:::
+:::::
+
+## Seasonality: starts vs acres
+
+::::: columns
+::: {.column width="50%"}
+
+**Starts** — spring peak most years
+
+![](fod_seasonality_starts.png){.slide-fig-sm}
+
+:::
+::: {.column width="50%"}
+
+**Acres** — not the same calendar as starts
+
+![](fod_seasonality_acres.png){.slide-fig-sm}
+
+:::
+:::::
+
+Rapid asks: **how does this envelope shift under climate?**
+
+## Size classes and where starts are
+
+::::: columns
+::: {.column width="48%"}
+
+- Most fires are **&lt;10 acres**
+- Large fires (&gt;1,000 ac) still drive much of the acreage in some decades
+- Human-caused starts dominate the map
+
+![](fod_size_classes_decade.png){.slide-fig}
+
+:::
+::: {.column width="52%"}
+![](fod_starts_map.png){.slide-fig}
+:::
+:::::
+
+## Day-of-year pattern
+
+::::: columns
+::: {.column width="28%"}
+
+- Ridgeline of daily starts by year
+- April peak is the working baseline
+- Fall pulse is smaller but real
+
+:::
+::: {.column width="72%"}
+![](ridgeline.png){.slide-fig-wide}
 :::
 :::::
 
@@ -345,7 +423,7 @@ Then we calculated a focal statistic to "average" risk so that isolated pixels d
 ## Funder and university partners
 
 ::::: columns
-::: {.column width="48%"}
+::: {.column width="50%"}
 
 **Funder**
 
@@ -354,7 +432,7 @@ Then we calculated a focal statistic to "average" risk so that isolated pixels d
 - FAA stays the decision frame; climate sits beside it
 
 :::
-::: {.column width="48%"}
+::: {.column width="50%"}
 
 **University partners**
 

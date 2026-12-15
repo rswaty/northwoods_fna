@@ -17,3 +17,9 @@ Those paths are gitignored — never commit them.
 | Recreation | Deferred |
 
 Point `config/paths.local.yaml` at clipped layers in the Pro project.
+
+## Short fire occurrence (optional refresh)
+
+Karen Short FPA FOD 7th ed (1992–2024) downloads under `data/raw/fod/` (gitignored).
+Clip + figures: `python3 src/fire_occurrence_refresh.py`  
+Uses `_northwoods/inputs/northwoods.shp` (AOI + 10 km). Writes charts to `outputs/maps/` and `presentations/`, and refreshes the companion northwoods `recent` page inputs when that clone is present.

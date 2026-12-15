@@ -130,17 +130,27 @@
   color: #555;
 }
 
-/* Slide figures */
-.reveal img.slide-fig {
-  max-height: 680px;
-  width: auto;
+/* Slide figures — keep maps/charts within the column without stretching oddly */
+.reveal img.slide-fig,
+.reveal img.slide-fig-sm,
+.reveal img.slide-fig-wide {
   display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.reveal img.slide-fig {
+  max-height: 700px;
 }
 
 .reveal img.slide-fig-sm {
-  max-height: 520px;
-  width: auto;
-  display: block;
+  max-height: 480px;
+}
+
+.reveal img.slide-fig-wide {
+  max-height: 720px;
 }
 
 /* Approach flow diagram */

@@ -10,6 +10,8 @@ Run in order from **ArcGIS Pro Python** (Python window, Notebook, or Pro `python
 | `04_score_actions.py` | Action cascade + `PEOPLE_CAT` + scores; **Goldilocks = people_first** |
 | `05_export_hex_geojson.py` | Write `outputs/hex/` for GitHub / Quarto |
 | `rescore_hex_exports.py` | Offline rescore of exported hex CSV/GeoJSON (no ArcGIS) |
+| `bivariate_wfe_building.py` | WFE × building-density 3×3 map (no ArcGIS) |
+| `fire_occurrence_refresh.py` | Clip Short FOD to AOI; rebuild occurrence charts / northwoods recent inputs |
 
 ## Setup
 
