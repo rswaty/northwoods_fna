@@ -41,7 +41,7 @@ format:
 
 - Historically ~**1.2M** acres burned / year (LANDFIRE). Mostly low-severity.
 - Short FOD **1992–2024** (AOI + 10 km): ~**88k** fires · mean ~**2,700**/yr · mean ~**30k** acres/yr
-- Recent decade closer to ~**14k** acres/yr with intermitten big years (e.g. 2007, 2011–12)
+- There have been years with big fires, and 2026 was especially busy in the Arrowhead Region of Minnesota
 
 
 *LANDFIRE MFRI + Short FOD 7th ed (2026)*
