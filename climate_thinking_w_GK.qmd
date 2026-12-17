@@ -8,7 +8,7 @@ author: "Garrett and Randy"
 **Garrett**
 
 - [ ] Sends relevant MACA spatial data to Randy (e.g. high fire weather days, low/mean/high)
-- [ ] Sends fire chart to Randy (by Jan 25th, or joins in Lansing)
+- [X] Sends fire chart to Randy (by Jan 25th, or joins in Lansing)
 - [ ] Helps pick 2–3 fire-weather variables and broad zones to trust
 - [ ] Reviews and adds to this
 
@@ -16,6 +16,7 @@ author: "Garrett and Randy"
 
 - [X] Adds to this, esp the long term thinking
 - [ ] Adds Northwoods AOI to this repo
+- [ ] Start thinking about modeling fire spread in landis-II
 - [ ] Pulls recent MI/WI/MN DNR forest-health layers + LANDFIRE Annual/Fuel Disturbance
 - [ ] Drafts simple fuel-add multiplier table and 5/10/20-yr hex summaries
 - [ ] Runs a quick gut-check with 2–3 local fire/forestry practitioners before sharing broadly
